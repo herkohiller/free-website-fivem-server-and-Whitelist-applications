@@ -385,10 +385,6 @@ export default async function HomePage() {
                       </p>
                     </div>
                   </div>
-
-                 
-
-                    
               ) : (
                 <div className="mt-5 rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-8 text-center">
                   <p className="text-sm font-medium text-zinc-300">
