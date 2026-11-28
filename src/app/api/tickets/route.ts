@@ -34,7 +34,7 @@ async function notifyDiscord(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        allowed_mentions: { parse: [] },
+        allowed_mentions: { parse: new Array() },
         embeds: [
           {
             title,
@@ -207,7 +207,7 @@ export async function POST(req: Request) {
   });
 
   await notifyDiscord(`🎫 Uus ticket #${ticketNumber}`, [
-    { name: "Ticket", value: `#${ticketNumber}` },
+    { name: "Ticket ID", value: `#${ticketNumber}` },
     { name: "Pealkiri", value: ticket.title },
     { name: "Kategooria", value: ticket.category },
     { name: "Prioriteet", value: ticket.priority },
@@ -218,7 +218,7 @@ export async function POST(req: Request) {
     { name: "Kirjeldus", value: ticket.description },
     ...(ticket.evidenceUrl
       ? [{ name: "Lisatud link", value: ticket.evidenceUrl }]
-      : []),
+      : new Array()),
   ]);
 
   return NextResponse.json(ticket, { status: 201 });
