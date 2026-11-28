@@ -2,6 +2,7 @@ import Link from "next/link";
 import { auth, resolveSessionUserId } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { getBrandingSettings } from "@/lib/site-settings";
+import { TopCitizensCard } from "@/components/top-citizens-card";
 
 export const dynamic = "force-dynamic";
 
@@ -131,10 +132,10 @@ export default async function HomePage() {
   if (!session?.user) {
     return (
       <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-zinc-950 px-4 text-center text-white">
-              <div
-        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
-        style={{ backgroundImage: "url('/taust2.png')" }}
-      />
+        <div
+          className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
+          style={{ backgroundImage: "url('/taust2.png')" }}
+        />
 
         <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-zinc-950/70 via-zinc-950/85 to-zinc-950" />
 
@@ -175,14 +176,15 @@ export default async function HomePage() {
         where: { id: "__none__" },
       });
 
-  const [recentMembers, totalMembersCount] = await Promise.all([
+  const [topCitizensRaw, totalMembersCount] = await Promise.all([
     prisma.user.findMany({
-      orderBy: { lastActiveAt: "desc" },
+      orderBy: [{ playtimeMinutes: "desc" }, { createdAt: "asc" }],
       take: 10,
       select: {
         id: true,
         username: true,
         avatar: true,
+        playtimeMinutes: true,
         applications: {
           where: { status: "approved" },
           take: 1,
@@ -204,25 +206,13 @@ export default async function HomePage() {
     ? `SSA-${approvedChar.id.slice(-4).toUpperCase()}`
     : "MÄÄRAMATA";
 
-  const leaderboard =
-    serverInfo.topPlayers.length > 0
-      ? serverInfo.topPlayers.map((p, idx) => ({
-          rank: idx + 1,
-          name: p.name,
-          sub: `ID #${p.id}`,
-          value: `${p.ping} ms`,
-          avatar: null as string | null,
-        }))
-      : recentMembers.map((m, idx) => ({
-          rank: idx + 1,
-          name: m.applications.at(0)?.inGameName || m.username,
-          sub: m.username,
-          value: `#${idx + 1}`,
-          avatar: m.avatar,
-        }));
-
-  return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
+  const initialCitizens = topCitizensRaw.map((m) => ({
+    id: m.id,
+    name: m.applications.at(0)?.inGameName || m.username,
+    sub: m.username,
+    hours: Math.floor((m.playtimeMinutes || 0) / 60),
+    avatar: m.avatar,
+  }));
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
         style={{ backgroundImage: "url('/taust2.png')" }}
@@ -540,7 +530,7 @@ export default async function HomePage() {
                 </span>
               </div>
 
-              <div className="mt-4 rounded-2xl border border-white/5 bg-black/30 p-4">
+                            <div className="mt-4 rounded-2xl border border-white/5 bg-black/30 p-4">
                 <p className="text-xs text-zinc-400">Mängijaid linnas</p>
                 <p className="mt-1 text-3xl font-black text-white">
                   {serverInfo.players}
@@ -565,73 +555,8 @@ export default async function HomePage() {
               )}
             </section>
 
-            <section className="rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500">
-                    EDETABEL
-                  </p>
-                  <h2 className="mt-0.5 text-lg font-bold text-white">
-                    TOP 10 kodanikku
-                  </h2>
-                </div>
-              </div>
-
-              <div className="mt-4 space-y-2">
-                {leaderboard.length === 0 ? (
-                  <p className="py-6 text-center text-xs text-zinc-500">
-                    Andmed puuduvad
-                  </p>
-                ) : (
-                  leaderboard.map((item) => (
-                    <div
-                      key={item.rank}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5"
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold ${
-                            item.rank === 1
-                              ? "bg-amber-400/20 text-amber-300"
-                              : item.rank === 2
-                                ? "bg-zinc-300/20 text-zinc-200"
-                                : item.rank === 3
-                                  ? "bg-orange-500/20 text-orange-300"
-                                  : "bg-white/5 text-zinc-500"
-                          }`}
-                        >
-                          {item.rank}
-                        </span>
-
-                        {item.avatar ? (
-                          <img
-                            src={item.avatar}
-                            alt=""
-                            className="h-7 w-7 shrink-0 rounded-full object-cover"
-                          />
-                        ) : null}
-
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-white">
-                            {item.name}
-                          </p>
-                          <p className="truncate text-[11px] text-zinc-500">
-                            {item.sub}
-                          </p>
-                        </div>
-                      </div>
-
-                      <span className="shrink-0 font-mono text-xs font-semibold text-zinc-400">
-                        {item.value}
-                      </span>
-                    </div>
-                  ))
-                )}
-              </div>
-            </section>
+            <TopCitizensCard initialCitizens={initialCitizens} />
           </div>
         </div>
       </div>
     </div>
-  );
-}
