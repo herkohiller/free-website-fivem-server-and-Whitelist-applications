@@ -292,7 +292,7 @@ export default async function HomePage() {
 
           <div className="flex flex-wrap gap-2.5">
             <Link
-              href="/apply"
+            href="/apply"
               className="rounded-2xl bg-rose-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500"
             >
               + Taotle Whitelisti
@@ -306,7 +306,7 @@ export default async function HomePage() {
           </div>
         </header>
 
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-8">
             {/* SINU KODANIKU PASS (ID-KAARDI VISUAALIGA) */}
             <section className="rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl">
@@ -385,6 +385,7 @@ export default async function HomePage() {
                       </p>
                     </div>
                   </div>
+                </div>
               ) : (
                 <div className="mt-5 rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-8 text-center">
                   <p className="text-sm font-medium text-zinc-300">
