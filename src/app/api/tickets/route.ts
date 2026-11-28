@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -8,6 +7,20 @@ const DISCORD_WEBHOOK_URL = process.env.DISCORD_TICKET_WEBHOOK_URL;
 function cleanDiscordText(value: unknown, maxLength = 1000) {
   if (typeof value !== "string") return "—";
   return value.slice(0, maxLength).replace(/@/g, "@\u200b") || "—";
+}
+
+async function generateUniqueTicketNumber(): Promise<number> {
+  for (let i = 0; i < 15; i++) {
+    const candidate = Math.floor(1000 + Math.random() * 9000);
+    const existing = await prisma.ticket.findUnique({
+      where: { ticketNumber: candidate },
+      select: { id: true },
+    });
+    if (!existing) {
+      return candidate;
+    }
+  }
+  return Math.floor(10000 + Math.random() * 90000);
 }
 
 async function notifyDiscord(
@@ -22,19 +35,21 @@ async function notifyDiscord(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         allowed_mentions: { parse: [] },
-        embeds: [{
-          title,
-          color: 0x2563eb,
-          fields: fields.map((field) => ({
-            name: cleanDiscordText(field.name, 256),
-            value: cleanDiscordText(field.value, 1024),
-            inline: false,
-          })),
-          footer: {
-            text: "Streets of San Andreas • Ticket System",
+        embeds: [
+          {
+            title,
+            color: 0x2563eb,
+            fields: fields.map((field) => ({
+              name: cleanDiscordText(field.name, 256),
+              value: cleanDiscordText(field.value, 1024),
+              inline: false,
+            })),
+            footer: {
+              text: "Streets of San Andreas • Ticket System",
+            },
+            timestamp: new Date().toISOString(),
           },
-          timestamp: new Date().toISOString(),
-        }],
+        ],
       }),
       cache: "no-store",
     });
@@ -166,8 +181,11 @@ export async function POST(req: Request) {
     }
   }
 
+  const ticketNumber = await generateUniqueTicketNumber();
+
   const ticket = await prisma.ticket.create({
     data: {
+      ticketNumber,
       title,
       description,
       category,
@@ -177,7 +195,7 @@ export async function POST(req: Request) {
       logs: {
         create: {
           action: "Ticket loodud",
-          details: "Ticket loodi süsteemis.",
+          details: `Ticket #${ticketNumber} loodi süsteemis.`,
         },
       },
     },
@@ -188,11 +206,11 @@ export async function POST(req: Request) {
     },
   });
 
-  await notifyDiscord("🎫 Uus ticket", [
+  await notifyDiscord(`🎫 Uus ticket #${ticketNumber}`, [
+    { name: "Ticket", value: `#${ticketNumber}` },
     { name: "Pealkiri", value: ticket.title },
     { name: "Kategooria", value: ticket.category },
     { name: "Prioriteet", value: ticket.priority },
-    { name: "Ticket ID", value: ticket.id },
     {
       name: "Autor",
       value: ticket.user?.username || "Kasutaja",
