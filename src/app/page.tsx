@@ -206,7 +206,7 @@ export default async function HomePage() {
     ? `SSA-${approvedChar.id.slice(-4).toUpperCase()}`
     : "MÄÄRAMATA";
 
-    const initialCitizens = topCitizensRaw.map((m) => ({
+      const initialCitizens = topCitizensRaw.map((m) => ({
     id: m.id,
     name: m.applications.at(0)?.inGameName || m.username,
     sub: m.username,
@@ -214,7 +214,17 @@ export default async function HomePage() {
     avatar: m.avatar,
   }));
 
+  const myUserRecord = userId
+    ? await prisma.user.findUnique({
+        where: { id: userId },
+        select: { playtimeMinutes: true },
+      })
+    : null;
+
+  const initialMyHours = Math.floor((myUserRecord?.playtimeMinutes || 0) / 60);
+
   return (
+
     <div className="relative min-h-screen w-full overflow-x-hidden bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
@@ -556,7 +566,10 @@ export default async function HomePage() {
               )}
             </section>
 
-            <TopCitizensCard initialCitizens={initialCitizens} />
+                       <TopCitizensCard
+              initialCitizens={initialCitizens}
+              initialMyHours={initialMyHours}
+            />
           </div>
         </div>
       </div>
