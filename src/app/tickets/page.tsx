@@ -140,6 +140,11 @@ export default function TicketsPage() {
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2">
+                  {t.ticketNumber && (
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/25">
+                      #{t.ticketNumber}
+                    </span>
+                  )}
                   <span className="text-xs px-2.5 py-0.5 rounded-md bg-zinc-800 text-zinc-300">{t.category}</span>
                   <h3 className="font-semibold text-white">{t.title}</h3>
                   {t.claimedBy ? (
@@ -206,25 +211,26 @@ export default function TicketsPage() {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none"
+                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
                   >
-                    <option>Üldine abi</option>
-                    <option>Mängija kaebus</option>
-                    <option>Autod & Eritellimused</option>
-                    <option>Annetused / Tebex</option>
-                    <option>Bugi teatamine</option>
+                    <option value="Üldine abi">Üldine abi</option>
+                    <option value="Mängija kaebus">Mängija kaebus</option>
+                    <option value="Viga / Bug">Viga / Bug</option>
+                    <option value="Annetus / Pood">Annetus / Pood</option>
+                    <option value="Muu">Muu</option>
                   </select>
                 </div>
+
                 <div>
                   <label className="block text-xs text-zinc-400 mb-1">Prioriteet</label>
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value)}
-                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none"
+                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
                   >
-                    <option>Madal</option>
-                    <option>Normaalne</option>
-                    <option>Kõrge</option>
+                    <option value="Madal">Madal</option>
+                    <option value="Normaalne">Normaalne</option>
+                    <option value="Kõrge">Kõrge</option>
                   </select>
                 </div>
               </div>
@@ -234,10 +240,11 @@ export default function TicketsPage() {
                 <input
                   type="text"
                   required
-                  placeholder="Lühike kokkuvõte probleemist"
+                  maxLength={120}
+                  placeholder="Lühike kokkuvõte probleemist..."
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none"
+                  className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
                 />
               </div>
 
@@ -246,21 +253,22 @@ export default function TicketsPage() {
                 <textarea
                   required
                   rows={4}
-                  placeholder="Kirjelda olukorda võimalikult täpselt..."
+                  maxLength={5000}
+                  placeholder="Kirjelda oma muret võimalikult täpselt..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none"
+                  className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Video või pildi link (valikuline)</label>
+                <label className="block text-xs text-zinc-400 mb-1">Tõendi / pildi / video link (valikuline)</label>
                 <input
                   type="url"
-                  placeholder="https://medal.tv... või https://imgur.com..."
+                  placeholder="https://..."
                   value={evidenceUrl}
                   onChange={(e) => setEvidenceUrl(e.target.value)}
-                  className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2.5 text-sm outline-none"
+                  className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
                 />
               </div>
 
@@ -268,16 +276,16 @@ export default function TicketsPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-sm text-zinc-400 hover:text-white"
+                  className="px-4 py-2 text-sm text-zinc-400 hover:text-white transition"
                 >
                   Tühista
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="bg-[#e11d48] hover:bg-[#be123c] px-5 py-2 rounded-xl text-sm font-medium"
+                  className="bg-[#e11d48] hover:bg-[#be123c] disabled:opacity-50 text-white text-sm font-medium px-5 py-2 rounded-xl transition"
                 >
-                  {loading ? "Saadan..." : "Esita ticket"}
+                  {loading ? "Loon..." : "Esita ticket"}
                 </button>
               </div>
             </form>
