@@ -5,7 +5,6 @@ import { BrandingProvider } from "@/components/branding-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthSessionProvider } from "@/components/session-provider";
 import { ToastProvider } from "@/components/toast";
-import { TopBanner } from "@/components/top-banner";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { SiteActivityTracker } from "@/components/site-activity-tracker";
@@ -50,7 +49,6 @@ export default async function RootLayout({
             <AuthSessionProvider>
               <ToastProvider>
                 <SiteActivityTracker />
-                <TopBanner />
                 <div className="flex min-h-screen flex-1 flex-col md:flex-row">
                   <Header />
                   <div className="flex min-w-0 flex-1 flex-col">
