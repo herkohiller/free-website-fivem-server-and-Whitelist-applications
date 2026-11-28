@@ -329,9 +329,35 @@ export default async function HomePage() {
                     age={approvedChar.age}
                     citizenCode={citizenCode}
                   />
-
                   {/* DETAILSED VÄLJAD PAREMAL */}
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-3.5">
+                      <p className="text-[11px] uppercase tracking-wider text-zinc-500">
+                        Tegelase nimi
+                      </p>
+                      <p className="mt-1 truncate text-sm font-bold text-white">
+                        {approvedChar.inGameName}
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-3.5">
+                      <p className="text-[11px] uppercase tracking-wider text-zinc-500">
+                        Passi kood
+                      </p>
+                      <p className="mt-1 font-mono text-sm font-bold text-rose-300">
+                        {citizenCode}
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-3.5">
+                      <p className="text-[11px] uppercase tracking-wider text-zinc-500">
+                        Vanus
+                      </p>
+                      <p className="mt-1 text-sm font-bold text-white">
+                        {approvedChar.age}-aastane
+                      </p>
+                    </div>
+
                     <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-3.5">
                       <p className="text-[11px] uppercase tracking-wider text-zinc-500">
                         Fraktsioon
@@ -359,7 +385,8 @@ export default async function HomePage() {
                       </p>
                     </div>
                   </div>
-                </div>
+
+                 
 
                     
               ) : (
