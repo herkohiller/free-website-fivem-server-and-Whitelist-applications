@@ -13,9 +13,9 @@ export interface CitizenItem {
 export function TopCitizensCard({
   initialCitizens,
 }: {
-  initialCitizens: CitizenItem;
+  initialCitizens: Array<CitizenItem>;
 }) {
-  const [citizens, setCitizens] = useState<CitizenItem>(initialCitizens);
+  const [citizens, setCitizens] = useState<Array<CitizenItem>>(initialCitizens);
 
   useEffect(() => {
     const refreshLeaderboard = async () => {
@@ -32,7 +32,7 @@ export function TopCitizensCard({
 
     const interval = setInterval(refreshLeaderboard, 60000);
     return () => clearInterval(interval);
-  },);
+  }, new Array());
 
   return (
     <section className="rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl">
