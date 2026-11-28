@@ -1,10 +1,25 @@
 import { NextResponse } from "next/server";
+import { auth, resolveSessionUserId } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
+    const session = await auth();
+    let myHours = 0;
+
+    if (session?.user) {
+      const resolved = await resolveSessionUserId(session);
+      if (resolved.ok && resolved.userId) {
+        const currentUser = await prisma.user.findUnique({
+          where: { id: resolved.userId },
+          select: { playtimeMinutes: true },
+        });
+        myHours = Math.floor((currentUser?.playtimeMinutes || 0) / 60);
+      }
+    }
+
     const users = await prisma.user.findMany({
       orderBy: [{ playtimeMinutes: "desc" }, { createdAt: "asc" }],
       take: 10,
@@ -21,7 +36,7 @@ export async function GET() {
       },
     });
 
-    const formatted = users.map((m) => ({
+    const citizens = users.map((m) => ({
       id: m.id,
       name: m.applications.at(0)?.inGameName || m.username,
       sub: m.username,
@@ -29,7 +44,7 @@ export async function GET() {
       avatar: m.avatar,
     }));
 
-    return NextResponse.json(formatted);
+    return NextResponse.json({ citizens, myHours });
   } catch (error) {
     console.error("TOP 10 laadimise viga:", error);
     return NextResponse.json(
