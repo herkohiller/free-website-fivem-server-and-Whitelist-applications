@@ -10,31 +10,34 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  discordId     String    @unique
-  username      String
-  discriminator String?
-  avatar        String?
-  email         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  lastActiveAt  DateTime?
-playtimeMinutes Int @default(0)
-  isAdmin       Boolean   @default(false)
-  adminType     String?
-  applications  Application[]
-  jobApplications JobApplication[]
-  staffApplications StaffApplication[]
-  reviewedApplications   Application[]       @relation("ApplicationReviewer")
-  reviewedJobApplications JobApplication[]   @relation("JobApplicationReviewer")
-  reviewedStaffApplications StaffApplication[] @relation("StaffApplicationReviewer")
-  addedSiteMembers       SiteMember[]        @relation("SiteMemberAddedBy")
-  siteVisitors           SiteVisitor[]
-  auditLogs              AuditLog[]          @relation("AuditActor")
-  tickets                 Ticket[]
-  ticketMessages          TicketMessage[]
-  claimedTickets          Ticket[]        @relation("TicketClaimer")
+  id                        String             @id @default(cuid())
+  discordId                 String             @unique
+  username                  String
+  discriminator             String?
+  avatar                    String?
+  email                     String?
+  createdAt                 DateTime           @default(now())
+  updatedAt                 DateTime           @updatedAt
+  lastActiveAt              DateTime?
+  playtimeMinutes           Int                @default(0)
+  vehicleCount              Int                @default(0)
+  propertyName              String?
+  isAdmin                   Boolean            @default(false)
+  adminType                 String?
+  applications              Application
+  jobApplications           JobApplication
+  staffApplications         StaffApplication
+  reviewedApplications      Application        @relation("ApplicationReviewer")
+  reviewedJobApplications   JobApplication     @relation("JobApplicationReviewer")
+  reviewedStaffApplications StaffApplication   @relation("StaffApplicationReviewer")
+  addedSiteMembers          SiteMember         @relation("SiteMemberAddedBy")
+  siteVisitors              SiteVisitor
+  auditLogs                 AuditLog           @relation("AuditActor")
+  tickets                   Ticket
+  ticketMessages            TicketMessage
+  claimedTickets            Ticket             @relation("TicketClaimer")
 }
+
 
 model SiteMember {
   id          String   @id @default(cuid())
