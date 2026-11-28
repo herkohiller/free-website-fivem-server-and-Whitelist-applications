@@ -288,22 +288,24 @@ model RuleSection {
   @@index([categoryId, sortOrder])
 }
 model Ticket {
-  id          String          @id @default(cuid())
-  title       String
-  description String
-  category    String
-  priority    String          @default("Normaalne")
-  status      String          @default("OOTEL")
-  evidenceUrl String?
-  userId      String
-  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
-  messages    TicketMessage[]
-  logs        TicketLog[]
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
-  claimedById String?
-  claimedBy   User?           @relation("TicketClaimer", fields: [claimedById], references: [id], onDelete: SetNull)
+  id           String          @id @default(cuid())
+  ticketNumber Int?            @unique
+  title        String
+  description  String
+  category     String
+  priority     String          @default("Normaalne")
+  status       String          @default("OOTEL")
+  evidenceUrl  String?
+  userId       String
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages     TicketMessage[]
+  logs         TicketLog[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  claimedById  String?
+  claimedBy    User?           @relation("TicketClaimer", fields: [claimedById], references: [id], onDelete: SetNull)
 }
+
 
 model TicketMessage {
   id        String   @id @default(cuid())
