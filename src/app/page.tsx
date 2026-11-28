@@ -242,9 +242,8 @@ export default async function HomePage() {
                   "Whitelist avaldused on avatud! Esita oma taotlus juba täna.",
                 ]
           }
-
-          ctaLabel={branding.topBannerCtaLabel || "Liitu Discordiga"}
-          ctaUrl={branding.topBannerCtaUrl || branding.discordLink || "/apply"}
+                    ctaLabel={branding.topBannerCtaLabel}
+          ctaUrl={branding.topBannerCtaUrl}
         />
         <header className="flex flex-col justify-between gap-4 rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center">
           <div className="flex items-center gap-4">
