@@ -206,24 +206,25 @@ export default async function HomePage() {
     ? `SSA-${approvedChar.id.slice(-4).toUpperCase()}`
     : "MÄÄRAMATA";
 
-  const initialCitizens = topCitizensRaw.map((m) => ({
+    const initialCitizens = topCitizensRaw.map((m) => ({
     id: m.id,
     name: m.applications.at(0)?.inGameName || m.username,
     sub: m.username,
     hours: Math.floor((m.playtimeMinutes || 0) / 60),
     avatar: m.avatar,
   }));
+
+  return (
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
         style={{ backgroundImage: "url('/taust2.png')" }}
       />
-      <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(244,63,94,0.12),_transparent_50%),radial-gradient(ellipse_at_bottom_left,_rgba(59,130,246,0.08),_transparent_50%)]" />
-
-      <div className="relative z-10 mx-auto max-w-7xl space-y-6">
+           <div className="relative z-10 mx-auto max-w-7xl space-y-6">
         <header className="flex flex-col justify-between gap-4 rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center">
           <div className="flex items-center gap-4">
             {session.user.image ? (
-              <img
+                    <img
                 src={session.user.image}
                 alt=""
                 className="h-14 w-14 rounded-2xl object-cover ring-2 ring-white/15"
