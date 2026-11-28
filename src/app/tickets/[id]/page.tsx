@@ -22,8 +22,13 @@ export default function TicketDetailPage({ params }: { params: Promise<{ id: str
   };
 
   useEffect(() => {
+  loadTicket();
+  const interval = setInterval(() => {
     loadTicket();
-  }, new Array(id));
+  }, 4000);
+  return () => clearInterval(interval);
+}, new Array(id));
+
 
   const sendAction = async (action: string) => {
     await fetch(`/api/tickets/${id}`, {
