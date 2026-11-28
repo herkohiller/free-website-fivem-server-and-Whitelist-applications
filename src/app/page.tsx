@@ -218,11 +218,26 @@ export default async function HomePage() {
   const myUserRecord = userId
     ? await prisma.user.findUnique({
         where: { id: userId },
-        select: { playtimeMinutes: true },
+        select: {
+          playtimeMinutes: true,
+          vehicleCount: true,
+          propertyName: true,
+          jobApplications: {
+            where: { status: "approved" },
+            orderBy: { updatedAt: "desc" },
+            take: 1,
+            include: {
+              job: { select: { title: true } },
+            },
+          },
+        },
       })
     : null;
 
   const initialMyHours = Math.floor((myUserRecord?.playtimeMinutes || 0) / 60);
+  const activeFaction = myUserRecord?.jobApplications.at(0)?.job?.title || "Puudub";
+  const vehicleCount = myUserRecord?.vehicleCount ?? 0;
+  const propertyName = myUserRecord?.propertyName || "Puudub";
 
   return (
 
@@ -240,6 +255,7 @@ export default async function HomePage() {
               : [
                   "Streets of San Andreas arendus on täies hoos — liitu meie Discordiga!",
                   "Whitelist avaldused on avatud! Esita oma taotlus juba täna.",
+
                 ]
           }
                     ctaLabel={branding.topBannerCtaLabel}
@@ -331,7 +347,7 @@ export default async function HomePage() {
                         Passi kood
                       </p>
                       <p className="mt-1 font-mono text-sm font-bold text-rose-300">
-                        {citizenCode}
+                                         {citizenCode}
                       </p>
                     </div>
 
@@ -348,10 +364,29 @@ export default async function HomePage() {
                       <p className="text-[11px] uppercase tracking-wider text-zinc-500">
                         Fraktsioon
                       </p>
-                      <p className="mt-1 text-sm font-medium text-zinc-300">
-                        Puudub
+                      <p className="mt-1 truncate text-sm font-bold text-zinc-200">
+                        {activeFaction}
                       </p>
                     </div>
+
+                    <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-3.5">
+                      <p className="text-[11px] uppercase tracking-wider text-zinc-500">
+                        Sõidukid
+                      </p>
+                      <p className="mt-1 text-sm font-bold text-zinc-200">
+                        {vehicleCount} {vehicleCount === 1 ? "sõiduk" : "sõidukit"}
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-3.5">
+                      <p className="text-[11px] uppercase tracking-wider text-zinc-500">
+                        Kinnisvara
+                      </p>
+                      <p className="mt-1 truncate text-sm font-bold text-zinc-200">
+                        {propertyName}
+                      </p>
+                    </div>
+
 
                     <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-3.5">
                       <p className="text-[11px] uppercase tracking-wider text-zinc-500">
