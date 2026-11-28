@@ -234,14 +234,15 @@ export default async function HomePage() {
            <div className="relative z-10 mx-auto max-w-7xl space-y-6">
         <TopAnnouncementBanner
           enabled={branding.topBannerEnabled ?? true}
-          messages={
-            branding.topBannerMessages
-              ? branding.topBannerMessages.split("\n")
+                   messages={
+            branding.topBannerMessages && branding.topBannerMessages.length > 0
+              ? branding.topBannerMessages
               : [
                   "Streets of San Andreas arendus on täies hoos — liitu meie Discordiga!",
                   "Whitelist avaldused on avatud! Esita oma taotlus juba täna.",
                 ]
           }
+
           ctaLabel={branding.topBannerCtaLabel || "Liitu Discordiga"}
           ctaUrl={branding.topBannerCtaUrl || branding.discordLink || "/apply"}
         />
