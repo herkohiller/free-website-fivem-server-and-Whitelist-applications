@@ -1,34 +1,80 @@
-import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
 
-const prisma = new PrismaClient();
+export const dynamic = "force-dynamic";
 
-export async function POST(req: Request) {
+export async function GET() {
   try {
-    const authHeader = req.headers.get('authorization');
-    if (authHeader !== `Bearer ${process.env.FIVEM_API_SECRET}`) {
-      return NextResponse.json({ error: 'Keelatud' }, { status: 401 });
-    }
-
-    const { discordIds, minutesToAdd } = await req.json();
-
-    if (!Array.isArray(discordIds) || typeof minutesToAdd !== 'number') {
-      return NextResponse.json({ error: 'Vigased andmed' }, { status: 400 });
-    }
-
-    await prisma.user.updateMany({
-      where: {
-        discordId: { in: discordIds },
-      },
-      data: {
-        playtimeMinutes: { increment: minutesToAdd },
+    const users = await prisma.user.findMany({
+      orderBy: [{ playtimeMinutes: "desc" }, { createdAt: "asc" }],
+      take: 10,
+      select: {
+        id: true,
+        username: true,
+        avatar: true,
+        playtimeMinutes: true,
+        applications: {
+          where: { status: "approved" },
+          take: 1,
+          select: { inGameName: true },
+        },
       },
     });
 
-    return NextResponse.json({ success: true });
+    const formatted = users.map((m) => ({
+      id: m.id,
+      name: m.applications.at(0)?.inGameName || m.username,
+      sub: m.username,
+      hours: Math.floor((m.playtimeMinutes || 0) / 60),
+      avatar: m.avatar,
+    }));
+
+    return NextResponse.json(formatted);
   } catch (error) {
-    console.error('FiveM mänguaja uuendamise viga:', error);
-    return NextResponse.json({ error: 'Serveri viga' }, { status: 500 });
+    console.error("TOP 10 laadimise viga:", error);
+    return NextResponse.json(
+      { error: "Andmete laadimine ebaõnnestus" },
+      { status: 500 }
+    );
   }
 }
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  try {
+    const users = await prisma.user.findMany({
+      orderBy: [{ playtimeMinutes: "desc" }, { createdAt: "asc" }],
+      take: 10,
+      select: {
+        id: true,
+        username: true,
+        avatar: true,
+        playtimeMinutes: true,
+        applications: {
+          where: { status: "approved" },
+          take: 1,
+          select: { inGameName: true },
+        },
+      },
+    });
+
+    const formatted = users.map((m) => ({
+      id: m.id,
+      name: m.applications.at(0)?.inGameName || m.username,
+      sub: m.username,
+      hours: Math.floor((m.playtimeMinutes || 0) / 60),
+      avatar: m.avatar,
+    }));
+
+    return NextResponse.json(formatted);
+  } catch (error) {
+    console.error("TOP 10 laadimise viga:", error);
+    return NextResponse.json(
+      { error: "Andmete laadimine ebaõnnestus" },
+      { status: 500 }
+    );
+  }
+}
