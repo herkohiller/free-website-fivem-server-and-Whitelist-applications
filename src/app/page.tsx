@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getBrandingSettings } from "@/lib/site-settings";
 import { TopCitizensCard } from "@/components/top-citizens-card";
 import { CitizenIdCard } from "@/components/citizen-id-card";
-
+import { TopAnnouncementBanner } from "@/components/top-announcement-banner";
 export const dynamic = "force-dynamic";
 
 type FivemPlayer = {
@@ -232,6 +232,19 @@ export default async function HomePage() {
         style={{ backgroundImage: "url('/taust2.png')" }}
       />
            <div className="relative z-10 mx-auto max-w-7xl space-y-6">
+        <TopAnnouncementBanner
+          enabled={branding.topBannerEnabled ?? true}
+          messages={
+            branding.topBannerMessages
+              ? branding.topBannerMessages.split("\n")
+              : [
+                  "Streets of San Andreas arendus on täies hoos — liitu meie Discordiga!",
+                  "Whitelist avaldused on avatud! Esita oma taotlus juba täna.",
+                ]
+          }
+          ctaLabel={branding.topBannerCtaLabel || "Liitu Discordiga"}
+          ctaUrl={branding.topBannerCtaUrl || branding.discordLink || "/apply"}
+        />
         <header className="flex flex-col justify-between gap-4 rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center">
           <div className="flex items-center gap-4">
             {session.user.image ? (
