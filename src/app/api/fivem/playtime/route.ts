@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+interface PlayerSyncData {
+  discordId: string;
+  vehicleCount?: number;
+  propertyName?: string | null;
+}
+
 export async function POST(req: Request) {
   try {
     const authHeader = req.headers.get("authorization");
@@ -11,30 +17,55 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const discordIds: Array<string> = body.discordIds;
     const minutesToAdd: number = body.minutesToAdd;
 
-    if (!Array.isArray(discordIds) || typeof minutesToAdd !== "number" || minutesToAdd <= 0) {
-      return NextResponse.json({ error: "Vigased andmed" }, { status: 400 });
+    if (typeof minutesToAdd !== "number" || minutesToAdd <= 0) {
+      return NextResponse.json({ error: "Vigased minutid" }, { status: 400 });
     }
 
-    if (discordIds.length === 0) {
+    // Uus formaat: players = [{ discordId, vehicleCount, propertyName }]
+    const players: Array<PlayerSyncData> = Array.isArray(body.players)
+      ? body.players
+      : Array.isArray(body.discordIds)
+        ? body.discordIds.map((id: string) => ({ discordId: id }))
+        : new Array();
+
+    if (players.length === 0) {
       return NextResponse.json({ success: true, updated: 0 });
     }
 
-    const result = await prisma.user.updateMany({
-      where: {
-        discordId: { in: discordIds },
-      },
-      data: {
+    let updatedCount = 0;
+
+    for (const p of players) {
+      if (!p.discordId) continue;
+
+      const updateData: Record<string, any> = {
         playtimeMinutes: { increment: minutesToAdd },
         lastActiveAt: new Date(),
-      },
-    });
+      };
 
-    return NextResponse.json({ success: true, updated: result.count });
+      if (typeof p.vehicleCount === "number" && p.vehicleCount >= 0) {
+        updateData.vehicleCount = Math.floor(p.vehicleCount);
+      }
+
+      if (p.propertyName !== undefined) {
+        updateData.propertyName =
+          typeof p.propertyName === "string" && p.propertyName.trim().length > 0
+            ? p.propertyName.trim()
+            : null;
+      }
+
+      const res = await prisma.user.updateMany({
+        where: { discordId: p.discordId },
+        data: updateData,
+      });
+
+      updatedCount += res.count;
+    }
+
+    return NextResponse.json({ success: true, updated: updatedCount });
   } catch (error) {
-    console.error("FiveM mänguaja uuendamise viga:", error);
+    console.error("FiveM sünkroniseerimise viga:", error);
     return NextResponse.json({ error: "Serveri viga" }, { status: 500 });
   }
 }
