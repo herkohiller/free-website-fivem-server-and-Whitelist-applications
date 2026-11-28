@@ -12,10 +12,13 @@ export interface CitizenItem {
 
 export function TopCitizensCard({
   initialCitizens,
+  initialMyHours,
 }: {
   initialCitizens: Array<CitizenItem>;
+  initialMyHours: number;
 }) {
   const [citizens, setCitizens] = useState<Array<CitizenItem>>(initialCitizens);
+  const [myHours, setMyHours] = useState<number>(initialMyHours);
 
   useEffect(() => {
     const refreshLeaderboard = async () => {
@@ -23,7 +26,12 @@ export function TopCitizensCard({
         const res = await fetch("/api/top-citizens", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
-          setCitizens(data);
+          if (Array.isArray(data.citizens)) {
+            setCitizens(data.citizens);
+          }
+          if (typeof data.myHours === "number") {
+            setMyHours(data.myHours);
+          }
         }
       } catch (err) {
         console.error("Edetabeli uuendamine ebaõnnestus:", err);
@@ -100,6 +108,16 @@ export function TopCitizensCard({
             );
           })
         )}
+      </div>
+
+      {/* SINU MÄNGUTUNNID RIBA ALL SERVAS */}
+      <div className="mt-4 flex items-center justify-between rounded-2xl border border-rose-500/20 bg-rose-500/[0.06] px-4 py-3">
+        <span className="text-xs font-semibold text-rose-300">
+          Sinu mängutunnid
+        </span>
+        <span className="font-mono text-sm font-bold text-white">
+          {myHours} tundi
+        </span>
       </div>
     </section>
   );
