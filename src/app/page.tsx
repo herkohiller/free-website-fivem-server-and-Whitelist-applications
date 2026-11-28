@@ -300,11 +300,10 @@ export default async function HomePage() {
                     age={approvedChar.age}
                     citizenCode={citizenCode}
                   />
-                    </div>
-                  </div>
 
                   {/* DETAILSED VÄLJAD PAREMAL */}
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+
                     <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-3.5">
                       <p className="text-[11px] uppercase tracking-wider text-zinc-500">
                         Tegelase nimi
