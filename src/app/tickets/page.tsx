@@ -31,10 +31,14 @@ export default function TicketsPage() {
       console.error(err);
     }
   };
-
-  useEffect(() => {
+  
+useEffect(() => {
+  fetchTickets();
+  const interval = setInterval(() => {
     fetchTickets();
-  }, new Array());
+  }, 8000);
+  return () => clearInterval(interval);
+}, new Array());
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
