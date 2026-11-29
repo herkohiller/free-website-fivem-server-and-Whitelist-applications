@@ -142,216 +142,216 @@ export function RulesPageClient({ initialCategories }: { initialCategories: Rule
   const sidebarCategories = searchMatchesCategories ?? categories;
 
   return (
-    <div className="space-y-8 pb-12">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="min-w-0">
-          <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-[2.75rem] md:leading-[1.1]">
-            Serveri <span className="brand-text">reeglid</span>
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Ametlik reeglite nimekiri ja kogukonna standardid. Otsi teema järgi — RDM, metagaming, Discord ja muu.
-          </p>
-        </div>
-        <div className="relative w-full shrink-0 lg:max-w-md">
-          <span className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2">
-            <SearchIcon />
-          </span>
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Otsi reegleid (nt RDM, meta, Discord…)"
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-950 py-3 pl-10 pr-3 text-sm text-zinc-100 shadow-inner shadow-black/20 placeholder:text-zinc-600 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/25"
-          />
-        </div>
-      </div>
-
-      {search.trim() && searchMatchesCategories && searchMatchesCategories.length === 0 ? (
-        <p className="rounded-2xl border border-zinc-800 bg-zinc-900/40 px-4 py-8 text-center text-sm text-zinc-500">
-          Otsingule vastavaid reegleid ei leitud.
-        </p>
-      ) : null}
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,300px)_1fr] lg:gap-8">
-        <aside className="space-y-3 lg:sticky lg:top-24 lg:self-start">
-          <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] brand-text">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-800/90 bg-zinc-900/70 text-[var(--accent)]">
-              <ListIcon />
+    <div className="relative min-h-screen w-full overflow-x-hidden px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
+      <div className="mx-auto max-w-5xl space-y-6 pb-12">
+        {/* ÜLEMINE PÄIS (sama stiil mis Minu avaldused lehel) */}
+        <div className="flex flex-col gap-5 rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <span className="inline-block rounded-full bg-rose-500/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-rose-400">
+              Kogukonna standardid
             </span>
-            Kategooriad
-          </p>
-          <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/35 p-2.5 shadow-sm shadow-black/20">
-            {categories.length === 0 ? (
-              <p className="px-3 py-5 text-sm leading-relaxed text-zinc-500">
-                Reeglite kategooriaid pole veel lisatud. Peakorraldajad saavad neid lisada jaotises{" "}
-                <Link href="/admin" className="brand-text underline-offset-2 hover:underline">
-                  Admin → Reeglid
-                </Link>
-                .
-              </p>
-            ) : (
-              <ul className="space-y-0.5">
-                {sidebarCategories.map((cat) => {
-                  const expanded = expandedCategoryIds.has(cat.id);
-                  const active = cat.id === activeCategoryId;
-                  return (
-                    <li key={cat.id}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          toggleCategoryExpand(cat.id);
-                          selectCategory(cat.id, true);
-                        }}
-                        className={`flex w-full items-center gap-2 rounded-xl px-2.5 py-2.5 text-left text-base transition ${
-                          active && !selectedSectionId
-                            ? "bg-zinc-800/95 text-white ring-1 ring-[var(--accent)]/40"
-                            : active
-                              ? "bg-zinc-800/70 text-white"
-                              : "text-zinc-300 hover:bg-zinc-800/45"
-                        }`}
-                      >
-                        <ChevronIcon open={expanded} className="text-zinc-500" />
-                        <span className="min-w-0 flex-1 truncate font-semibold">{cat.title}</span>
-                        <span className="shrink-0 rounded-md border border-zinc-700/80 bg-zinc-950/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-zinc-500">
-                          {cat.sections.length}
-                        </span>
-                      </button>
-                      {expanded ? (
-                        <ul className="ml-2 mt-1 space-y-0.5 border-l-2 border-zinc-800 pl-3">
-                          {cat.sections.map((s) => {
-                            const isSectionActive = selectedSectionId === s.id;
-                            return (
-                              <li key={s.id}>
-                                <button
-                                  type="button"
-                                  onClick={() => openSection(s, cat.id)}
-                                  className={`relative w-full rounded-lg px-2.5 py-2.5 text-left text-sm transition ${
-                                    isSectionActive
-                                      ? "bg-zinc-800/90 font-medium text-zinc-50 ring-1 ring-[var(--accent)]/45"
-                                      : "text-zinc-400 hover:bg-zinc-800/55 hover:text-zinc-200"
-                                  }`}
-                                >
-                                  {isSectionActive ? (
-                                    <span
-                                      className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full brand-bg"
-                                      aria-hidden
-                                    />
-                                  ) : null}
-                                  <span className="block pl-1">
-                                    {s.code ? (
-                                      <span className="font-mono text-xs text-zinc-500">{s.code}</span>
-                                    ) : null}
-                                    {s.code ? <span className="text-zinc-600"> · </span> : null}
-                                    {s.title}
-                                  </span>
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Serveri <span className="text-rose-500">reeglid</span>
+            </h1>
+            <p className="mt-1 max-w-xl text-sm text-zinc-400">
+              Ametlik reeglite nimekiri. Otsi teema järgi — RDM, metagaming, Discord ja muu.
+            </p>
           </div>
-        </aside>
-        <section className="min-w-0 space-y-4">
-          {!activeCategory ? (
-            <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/25 p-8 text-center text-sm text-zinc-500">
-              Vali vasakult kategooria, et reegleid sirvida.
-            </div>
-          ) : selectedSection ? (
-            <div>
-              <button
-                type="button"
-                onClick={() => setSelectedSectionId(null)}
-                className="mb-5 inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/50 px-3 py-2 text-sm font-medium text-zinc-400 transition hover:border-zinc-600 hover:bg-zinc-800/60 hover:text-zinc-200"
-              >
-                <ArrowLeftIcon />
-                Alamkategooriad
-              </button>
 
-              <div className="mb-8 space-y-2">
-                {selectedSection.code ? (
-                  <p className="font-mono text-base text-zinc-500 sm:text-lg">{selectedSection.code}</p>
-                ) : null}
-                <h2 className="text-3xl font-bold tracking-tight brand-text sm:text-4xl md:text-[2.5rem] md:leading-tight">
-                  {selectedSection.title}
-                </h2>
-              </div>
+          <div className="relative w-full shrink-0 lg:max-w-xs">
+            <span className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2">
+              <SearchIcon />
+            </span>
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Otsi reegleid (nt RDM, meta…)"
+              className="w-full rounded-2xl border border-white/10 bg-zinc-950/80 py-2.5 pl-10 pr-3.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/25"
+            />
+          </div>
+        </div>
 
-              <div
-                className="rounded-2xl border border-zinc-800 bg-zinc-950/70 p-6 sm:p-9"
-                style={{
-                  boxShadow:
-                    "0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 48px -16px color-mix(in srgb, var(--accent) 28%, transparent)",
-                }}
-              >
-                <div className="whitespace-pre-wrap text-lg leading-[1.75] text-zinc-200 sm:text-xl sm:leading-8">
-                  {selectedSection.content.trim() || (
-                    <span className="text-lg text-zinc-500 sm:text-xl">
-                      Sisu puudub — administraatorid saavad teksti lisada jaotises Admin → Reeglid.
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-          ) : (
-            <>
-              <div className="flex items-center gap-2.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] brand-text">Alamkategooriad</p>
-                <span className="h-px flex-1 bg-gradient-to-r from-zinc-700/80 to-transparent" aria-hidden />
-              </div>
-              {filteredSections.length === 0 ? (
-                <p className="rounded-2xl border border-zinc-800/90 bg-zinc-900/25 py-10 text-center text-sm text-zinc-500">
-                  Selles kategoorias ei leitud otsingule vastavaid reegleid.
+        {search.trim() && searchMatchesCategories && searchMatchesCategories.length === 0 ? (
+          <p className="rounded-3xl border border-white/10 bg-zinc-900/55 px-4 py-8 text-center text-sm text-zinc-400 backdrop-blur-xl">
+            Otsingule vastavaid reegleid ei leitud.
+          </p>
+        ) : null}
+
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,280px)_1fr] lg:gap-8">
+          <aside className="space-y-3 lg:sticky lg:top-24 lg:self-start">
+            <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-rose-400">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/70 text-rose-400">
+                <ListIcon />
+              </span>
+              Kategooriad
+            </p>
+            <div className="rounded-3xl border border-white/10 bg-zinc-900/55 p-2.5 shadow-xl backdrop-blur-xl">
+              {categories.length === 0 ? (
+                <p className="px-3 py-5 text-sm leading-relaxed text-zinc-400">
+                  Reeglite kategooriaid pole veel lisatud. Peakorraldajad saavad neid lisada jaotises{" "}
+                  <Link href="/admin" className="text-rose-400 underline-offset-2 hover:underline">
+                    Admin → Reeglid
+                  </Link>
+                  .
                 </p>
               ) : (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {filteredSections.map((section) => (
-                    <button
-                      key={section.id}
-                      type="button"
-                      onClick={() => openSection(section, activeCategory.id)}
-                      className="group flex min-h-[6.25rem] items-stretch gap-4 rounded-2xl border border-zinc-800/90 bg-zinc-950/50 p-5 text-left transition hover:border-[var(--accent)]/45 hover:bg-zinc-900/55"
-                    >
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/90 text-zinc-500 transition group-hover:border-[var(--accent)]/45 group-hover:text-[var(--accent)]">
-                        <svg
-                          className="h-5 w-5"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.2"
-                          aria-hidden
+                <ul className="space-y-0.5">
+                  {sidebarCategories.map((cat) => {
+                    const expanded = expandedCategoryIds.has(cat.id);
+                    const active = cat.id === activeCategoryId;
+                    return (
+                      <li key={cat.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            toggleCategoryExpand(cat.id);
+                            selectCategory(cat.id, true);
+                          }}
+                          className={`flex w-full items-center gap-2 rounded-2xl px-3 py-2.5 text-left text-sm transition ${
+                            active && !selectedSectionId
+                              ? "bg-rose-600/15 font-semibold text-white ring-1 ring-inset ring-rose-500/35"
+                              : "text-zinc-300 hover:bg-white/5 hover:text-white"
+                          }`}
                         >
-                          <path d="M10 8l6 4-6 4V8z" strokeLinejoin="round" />
-                        </svg>
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-lg font-bold leading-snug brand-text sm:text-xl group-hover:underline-offset-2">
-                          {section.title}
-                        </span>
-                        {section.code ? (
-                          <span className="mt-2 block font-mono text-sm text-zinc-500 sm:text-base">{section.code}</span>
+                          <ChevronIcon open={expanded} className={active ? "text-rose-400" : "text-zinc-500"} />
+                          <span className="min-w-0 flex-1 truncate font-semibold">{cat.title}</span>
+                          <span className="shrink-0 rounded-lg border border-white/10 bg-zinc-950/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-zinc-400">
+                            {cat.sections.length}
+                          </span>
+                        </button>
+                        {expanded ? (
+                          <ul className="ml-2 mt-1 space-y-0.5 border-l-2 border-white/10 pl-3">
+                            {cat.sections.map((s) => {
+                              const isSectionActive = selectedSectionId === s.id;
+                              return (
+                                <li key={s.id}>
+                                  <button
+                                    type="button"
+                                    onClick={() => openSection(s, cat.id)}
+                                    className={`relative w-full rounded-xl px-2.5 py-2 text-left text-sm transition ${
+                                      isSectionActive
+                                        ? "bg-zinc-800/90 font-medium text-white ring-1 ring-rose-500/45"
+                                        : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
+                                    }`}
+                                  >
+                                    {isSectionActive ? (
+                                      <span
+                                        className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-rose-500"
+                                        aria-hidden
+                                      />
+                                    ) : null}
+                                    <span className="block pl-1">
+                                      {s.code ? (
+                                        <span className="font-mono text-xs text-zinc-500">{s.code}</span>
+                                      ) : null}
+                                      {s.code ? <span className="text-zinc-600"> · </span> : null}
+                                      {s.title}
+                                    </span>
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
                         ) : null}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                      </li>
+                    );
+                  })}
+                </ul>
               )}
-            </>
-          )}
-        </section>
-      </div>
+            </div>
+          </aside>
 
-      <p className="text-center text-xs text-zinc-600">
-        Sisu hallatakse admin-paneelis.{" "}
-        <button type="button" onClick={() => void refresh()} className="brand-text hover:underline">
-          Värskenda nimekirja
-        </button>
-      </p>
+          <section className="min-w-0 space-y-4">
+            {!activeCategory ? (
+              <div className="rounded-3xl border border-white/10 bg-zinc-900/55 p-8 text-center text-sm text-zinc-400 backdrop-blur-xl">
+                Vali vasakult kategooria, et reegleid sirvida.
+              </div>
+            ) : selectedSection ? (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSectionId(null)}
+                  className="mb-5 inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-zinc-900/60 px-3.5 py-2 text-sm font-medium text-zinc-300 transition hover:border-white/25 hover:bg-zinc-800/80 hover:text-white"
+                >
+                  <ArrowLeftIcon />
+                  Alamkategooriad
+                </button>
+
+                <div className="mb-6 space-y-1.5">
+                  {selectedSection.code ? (
+                    <p className="font-mono text-sm text-zinc-400 sm:text-base">{selectedSection.code}</p>
+                  ) : null}
+                  <h2 className="text-2xl font-extrabold tracking-tight text-rose-400 sm:text-3xl">
+                    {selectedSection.title}
+                  </h2>
+                </div>
+
+                <div className="rounded-3xl border border-rose-500/25 bg-zinc-900/55 p-6 shadow-2xl shadow-rose-500/5 backdrop-blur-xl sm:p-8">
+                  <div className="whitespace-pre-wrap text-base leading-relaxed text-zinc-200 sm:text-lg sm:leading-8">
+                    {selectedSection.content.trim() || (
+                      <span className="text-base text-zinc-500 sm:text-lg">
+                        Sisu puudub — administraatorid saavad teksti lisada jaotises Admin → Reeglid.
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-2.5">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-rose-400">Alamkategooriad</p>
+                  <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" aria-hidden />
+                </div>
+                {filteredSections.length === 0 ? (
+                  <p className="rounded-3xl border border-white/10 bg-zinc-900/55 py-10 text-center text-sm text-zinc-400 backdrop-blur-xl">
+                    Selles kategoorias ei leitud otsingule vastavaid reegleid.
+                  </p>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {filteredSections.map((section) => (
+                      <button
+                        key={section.id}
+                        type="button"
+                        onClick={() => openSection(section, activeCategory.id)}
+                        className="group flex min-h-[5.75rem] items-center gap-4 rounded-3xl border border-white/10 bg-zinc-900/55 p-5 text-left shadow-lg backdrop-blur-xl transition hover:border-rose-500/45 hover:bg-zinc-900/80"
+                      >
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-zinc-950/70 text-zinc-400 transition group-hover:border-rose-500/45 group-hover:bg-rose-500/10 group-hover:text-rose-400">
+                          <svg
+                            className="h-5 w-5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            aria-hidden
+                          >
+                            <path d="M10 8l6 4-6 4V8z" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-base font-bold leading-snug text-rose-400 sm:text-lg group-hover:text-rose-300">
+                            {section.title}
+                          </span>
+                          {section.code ? (
+                            <span className="mt-1 block font-mono text-xs text-zinc-400 sm:text-sm">{section.code}</span>
+                          ) : null}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        </div>
+
+        <p className="pt-4 text-center text-xs text-zinc-500">
+          Sisu hallatakse admin-paneelis.{" "}
+          <button type="button" onClick={() => void refresh()} className="text-rose-400 hover:underline">
+            Värskenda nimekirja
+          </button>
+        </p>
+      </div>
     </div>
   );
 }
