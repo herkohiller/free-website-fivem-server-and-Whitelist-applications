@@ -3,10 +3,10 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
 const ALLOWED_PACKAGES: Record<string, { packageId: number; coins: number }> = {
-  "coins-100": { packageId: 7841511, coins: 100 }, // 10 € (Lisakarakter)
-  "coins-150": { packageId: 7841512, coins: 150 }, // 15 € (Ped Character)
-  "coins-200": { packageId: 7841514, coins: 200 }, // 20 € (Eritellimus)
-  "coins-300": { packageId: 7841515, coins: 300 }, // 30 € (Custom MLO)
+  "coins-100": { packageId: 7845944, coins: 100 }, // Pane siia 100 Coini ID
+  "coins-150": { packageId: 7845945, coins: 150 }, // Pane siia 150 Coini ID
+  "coins-200": { packageId: 7845952, coins: 200 }, // Pane siia 200 Coini ID
+  "coins-300": { packageId: 7845953, coins: 300 }, // Pane siia 300 Coini ID
 };
 
 const TEBEX_API_BASE = ["https://", "headless.tebex.io", "/api"].join("");
