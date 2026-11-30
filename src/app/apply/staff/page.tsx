@@ -109,26 +109,35 @@ export default function ApplyStaffPage() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
-      {/* Taustapilt ja hajutus */}
+      {/* Taustapilt ja värvilised kumad nagu Serveri Poe lehel */}
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
         style={{ backgroundImage: "url('/taust2.png')" }}
       />
-      <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(244,63,94,0.12),_transparent_50%)]" />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.12),_transparent_45%),radial-gradient(ellipse_at_top_right,_rgba(244,63,94,0.14),_transparent_50%),radial-gradient(ellipse_at_bottom_left,_rgba(59,130,246,0.08),_transparent_50%)]" />
 
       <div className="relative z-10 mx-auto max-w-6xl space-y-6">
-        {/* PÄISE KAART */}
-        <div className="rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-          <span className="inline-block rounded-full bg-rose-500/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-rose-400">
-            Meeskond
-          </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            Kandideeri meeskonda
-          </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
-            Soovid panustada <strong>Streets of San Andreas RP</strong> arengusse ja aidata kogukonda? Täida allolev ankeet ning juhtkond võtab sinuga Discordis ühendust.
-          </p>
-        </div>
+        {/* PÄISE KAART - Serveri Poe stiilis */}
+        <header className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900/80 via-zinc-900/60 to-zinc-950/80 p-6 shadow-2xl backdrop-blur-2xl sm:p-8">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-rose-500/10 blur-3xl" />
+
+          <div className="relative">
+            <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1 text-xs font-bold tracking-wider text-rose-300">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-400" />
+              MEESKOND
+            </div>
+            <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
+              Kandideeri{" "}
+              <span className="bg-gradient-to-r from-rose-400 to-amber-300 bg-clip-text text-transparent">
+                meeskonda
+              </span>
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
+              Soovid panustada <strong>Streets of San Andreas RP</strong> arengusse ja aidata kogukonda? Täida allolev ankeet ning juhtkond võtab sinuga Discordis ühendust.
+            </p>
+          </div>
+        </header>
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* VASAK VEERG: KÜSIMUSED (8 VEERGU) */}
@@ -266,7 +275,7 @@ export default function ApplyStaffPage() {
                 />
               </div>
 
-              <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/5 bg-white/ p-3.5 text-sm text-zinc-300">
+              <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/5 bg-white/5 p-3.5 text-sm text-zinc-300">
                 <input
                   type="checkbox"
                   checked={rulesAccepted}
@@ -313,7 +322,7 @@ export default function ApplyStaffPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 space-y-2 rounded-2xl border border-white/5 bg-white/ p-4 text-xs text-zinc-400">
+                <div className="mt-4 space-y-2 rounded-2xl border border-white/5 bg-white/5 p-4 text-xs text-zinc-400">
                   <p className="font-semibold text-zinc-200">Mida me ootame:</p>
                   <p>• Viisakat ja rahulikku suhtlust mängijatega</p>
                   <p>• Erapooletust ja reeglite head tundmist</p>
@@ -324,14 +333,14 @@ export default function ApplyStaffPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full cursor-pointer rounded-2xl bg-rose-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500 disabled:opacity-50"
+                    className="w-full rounded-2xl bg-gradient-to-r from-rose-600 to-amber-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition hover:opacity-95 disabled:opacity-50"
                   >
-                    {loading ? "Esitamine..." : "Esita avaldus →"}
+                    {loading ? "Esitan avaldust..." : "Esita avaldus →"}
                   </button>
                   <button
                     type="button"
-                    onClick={() => router.push("/")}
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold text-zinc-300 transition hover:bg-white/10 hover:text-white"
+                    onClick={() => router.back()}
+                    className="w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-zinc-300 transition hover:bg-white/10 hover:text-white"
                   >
                     Katkesta
                   </button>
