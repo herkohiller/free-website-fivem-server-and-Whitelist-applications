@@ -158,6 +158,7 @@ function PoodContent() {
   const [coins, setCoins] = useState<number>(0);
   const [availablePoints, setAvailablePoints] = useState<number>(0);
   const [progressMinutes, setProgressMinutes] = useState<number>(0);
+  const [totalMinutes, setTotalMinutes] = useState<number>(0);
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [exchanging, setExchanging] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -183,6 +184,7 @@ function PoodContent() {
         setCoins(data.coins ?? 0);
         setAvailablePoints(data.availablePoints ?? 0);
         setProgressMinutes(data.progressMinutes ?? 0);
+        setTotalMinutes(data.playtimeMinutes ?? 0);
       }
     } catch {
       // ignore
@@ -274,6 +276,7 @@ function PoodContent() {
         success?: boolean;
         claimedCoins?: number;
         newCoins?: number;
+        remainingMinutes?: number;
         error?: string;
       };
 
@@ -285,6 +288,7 @@ function PoodContent() {
 
       setCoins(data.newCoins ?? coins);
       setAvailablePoints(0);
+      setTotalMinutes(data.remainingMinutes ?? (totalMinutes % 120));
       setSuccessMsg(`Vahetasid edukalt ${data.claimedCoins} mänguaja punkti coinideks!`);
       setExchanging(false);
     } catch {
@@ -294,10 +298,11 @@ function PoodContent() {
   }
 
   const progressPercent = Math.min(100, Math.round((progressMinutes / 120) * 100));
+  const hours = Math.floor(totalMinutes / 60);
+  const mins = totalMinutes % 60;
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-10">
-      {/* Taustapilt ja helendused */}
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
         style={{ backgroundImage: "url('/taust2.png')" }}
@@ -305,7 +310,6 @@ function PoodContent() {
       <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.12),_transparent_45%),radial-gradient(ellipse_at_top_right,_rgba(244,63,94,0.14),_transparent_50%),radial-gradient(ellipse_at_bottom_left,_rgba(59,130,246,0.08),_transparent_50%)]" />
 
       <div className="relative z-10 mx-auto max-w-7xl space-y-7">
-        {/* PÄIS */}
         <header className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900/80 via-zinc-900/60 to-zinc-950/80 p-6 shadow-2xl backdrop-blur-2xl sm:p-8">
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-rose-500/10 blur-3xl" />
@@ -325,7 +329,6 @@ function PoodContent() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              {/* Rahakoti kaart */}
               <div className="flex items-center gap-3.5 rounded-2xl border border-amber-400/30 bg-gradient-to-r from-amber-500/15 to-amber-600/5 px-5 py-3 shadow-lg shadow-amber-500/5">
                 <GoldCoinIcon className="h-9 w-9 drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]" />
                 <div>
@@ -349,7 +352,6 @@ function PoodContent() {
           </div>
         </header>
 
-        {/* VAHELEHED (Segmented Control stiilis) */}
         <div className="inline-flex rounded-2xl border border-white/10 bg-zinc-900/70 p-1.5 backdrop-blur-xl">
           <button
             type="button"
@@ -389,7 +391,6 @@ function PoodContent() {
           </div>
         )}
 
-        {/* TAB 1: COINIDE OSTMINE */}
         {activeTab === "coins" && (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {COIN_PACKAGES.map((pkg) => {
@@ -422,7 +423,6 @@ function PoodContent() {
                       )}
                     </div>
 
-                    {/* Helendav münt */}
                     <div className="relative mx-auto mt-5 flex h-24 w-24 items-center justify-center">
                       <div className="absolute inset-0 rounded-full bg-amber-400/20 blur-xl transition duration-300 group-hover:bg-amber-400/35" />
                       <GoldCoinIcon className="relative h-20 w-20 transition duration-300 group-hover:scale-110" />
@@ -460,7 +460,6 @@ function PoodContent() {
           </div>
         )}
 
-        {/* TAB 2: SERVERI EELISED COINIDE EEST */}
         {activeTab === "perks" && (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {PERK_ITEMS.map((item) => {
@@ -541,7 +540,7 @@ function PoodContent() {
           </div>
         )}
 
-        {/* MÄNGUAJA PUNKTIDE RIBA KOOS PROGRESSIRIBAGA */}
+        {/* MÄNGUAJA PUNKTIDE RIBA KOOS MÄNGUTUNDIDEGA */}
         <div className="relative overflow-hidden rounded-3xl border border-amber-500/25 bg-gradient-to-r from-zinc-900/90 via-zinc-900/80 to-amber-950/20 p-6 shadow-xl backdrop-blur-xl">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="flex items-start gap-4 sm:items-center">
@@ -556,11 +555,14 @@ function PoodContent() {
                   </span>
                 </div>
                 <p className="text-xs text-zinc-400">
-                  Mängi serveris ja kogu automaatselt punkte. Järgmise punktini:{" "}
+                  Kogutud mänguaeg:{" "}
+                  <span className="font-bold text-amber-300">
+                    {hours} t {mins} min
+                  </span>{" "}
+                  • Järgmise punktini:{" "}
                   <span className="font-bold text-zinc-200">{progressMinutes} / 120 min</span>
                 </p>
 
-                {/* Progressiriba */}
                 <div className="mt-2 h-2 w-full max-w-md overflow-hidden rounded-full bg-zinc-800">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-500"
