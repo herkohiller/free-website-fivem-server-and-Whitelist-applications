@@ -85,38 +85,47 @@ function MyApplicationsContent() {
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
         style={{ backgroundImage: "url('/taust2.png')" }}
       />
-      <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(244,63,94,0.12),_transparent_50%)]" />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.12),_transparent_45%),radial-gradient(ellipse_at_top_right,_rgba(244,63,94,0.14),_transparent_50%),radial-gradient(ellipse_at_bottom_left,_rgba(59,130,246,0.08),_transparent_50%)]" />
 
       <div className="relative z-10 mx-auto max-w-4xl space-y-6">
-        {/* ÜLEMINE PÄIS */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl">
-          <div>
-            <span className="inline-block rounded-full bg-rose-500/15 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-rose-400">
-              Ajalugu ja staatus
-            </span>
-            <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              Minu avaldused
-            </h1>
-            <p className="mt-1 text-sm text-zinc-400">
-              Jälgi oma esitatud whitelist- ja meeskonna avalduste olekut.
-            </p>
-          </div>
+        {/* ÜLEMINE PÄIS - Serveri Poe stiilis */}
+        <header className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900/80 via-zinc-900/60 to-zinc-950/80 p-6 shadow-2xl backdrop-blur-2xl sm:p-8">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-rose-500/10 blur-3xl" />
 
-          <div className="flex flex-wrap gap-2.5">
-            <Link
-              href="/apply"
-              className="rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-zinc-100 transition hover:border-white/30 hover:bg-white/10"
-            >
-              + Uus whitelist avaldus
-            </Link>
-            <Link
-              href="/apply/staff"
-              className="rounded-2xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500"
-            >
-              + Kandideeri meeskonda
-            </Link>
+          <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1 text-xs font-bold tracking-wider text-rose-300">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-400" />
+                AJALUGU JA STAATUS
+              </div>
+              <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
+                Minu{" "}
+                <span className="bg-gradient-to-r from-rose-400 to-amber-300 bg-clip-text text-transparent">
+                  avaldused
+                </span>
+              </h1>
+              <p className="mt-1.5 max-w-xl text-sm text-zinc-400">
+                Jälgi oma esitatud whitelist- ja meeskonna avalduste olekut.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href="/apply"
+                className="rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-zinc-100 transition hover:border-white/30 hover:bg-white/10"
+              >
+                + Uus whitelist avaldus
+              </Link>
+              <Link
+                href="/apply/staff"
+                className="rounded-2xl bg-gradient-to-r from-rose-600 to-rose-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition hover:opacity-95"
+              >
+                + Kandideeri meeskonda
+              </Link>
+            </div>
           </div>
-        </div>
+        </header>
 
         {/* VAHEKAARDID: WHITELIST JA MEESKOND */}
         <div className="flex gap-2 border-b border-white/10 pb-3">
@@ -205,7 +214,7 @@ function MyApplicationsContent() {
               >
                 <div>
                   <p className="text-base font-bold text-white">
-                    {app.inGameName}
+                    {app.inGameName || "Whitelist avaldus"}
                   </p>
                   <p className="mt-0.5 text-xs text-zinc-400">
                     Esitatud {new Date(app.createdAt).toLocaleDateString("et-EE")}
