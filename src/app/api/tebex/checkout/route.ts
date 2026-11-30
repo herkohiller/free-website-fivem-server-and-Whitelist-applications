@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
+import { prisma } from "@/lib/prisma";
 
-const ALLOWED_PACKAGES: Record<string, number> = {
-  "teine-karakter": 7841511,
-  "eritellimus": 7841514,
-  "custom-mlo": 7841515,
+const ALLOWED_PACKAGES: Record<string, { packageId: number; coins: number }> = {
+  "coins-100": { packageId: 7841511, coins: 100 }, // 10 € (Lisakarakter)
+  "coins-150": { packageId: 7841512, coins: 150 }, // 15 € (Ped Character)
+  "coins-200": { packageId: 7841514, coins: 200 }, // 20 € (Eritellimus)
+  "coins-300": { packageId: 7841515, coins: 300 }, // 30 € (Custom MLO)
 };
 
 const TEBEX_API_BASE = ["https://", "headless.tebex.io", "/api"].join("");
@@ -17,10 +19,31 @@ export async function POST(req: Request) {
     }
 
     const body = (await req.json()) as { itemId?: string };
-    const packageId = body.itemId ? ALLOWED_PACKAGES[body.itemId] : undefined;
+    const selected = body.itemId ? ALLOWED_PACKAGES[body.itemId] : undefined;
 
-    if (!packageId) {
-      return NextResponse.json({ error: "Vigane toode." }, { status: 400 });
+    if (!selected) {
+      return NextResponse.json({ error: "Vigane coinipakett." }, { status: 400 });
+    }
+
+    const sessionUser = session.user as {
+      id?: string;
+      discordId?: string;
+      email?: string;
+      name?: string;
+    };
+
+    const dbUser = await prisma.user.findFirst({
+      where: {
+        OR: [
+          ...(sessionUser.discordId ? [{ discordId: sessionUser.discordId }] :),
+          ...(sessionUser.id ? [{ id: sessionUser.id }] :),
+          ...(sessionUser.email ? [{ email: sessionUser.email }] :),
+        ],
+      },
+    });
+
+    if (!dbUser) {
+      return NextResponse.json({ error: "Kasutajat ei leitud andmebaasist." }, { status: 404 });
     }
 
     const token =
@@ -45,11 +68,12 @@ export async function POST(req: Request) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          complete_url: `${baseUrl}/tickets`,
+          complete_url: `${baseUrl}/pood?success=1`,
           cancel_url: `${baseUrl}/pood`,
           custom: {
-            discord_name: session.user.name || "Mängija",
-            discord_email: session.user.email || "",
+            discord_id: dbUser.discordId,
+            discord_name: dbUser.username || session.user.name || "Mängija",
+            coins: selected.coins,
           },
         }),
       }
@@ -75,14 +99,14 @@ export async function POST(req: Request) {
       );
     }
 
-    // 2. Lisame valitud paketi ostukorvi
+    // 2. Lisame valitud coinipaketi ostukorvi
     const addPkgRes = await fetch(
       `${TEBEX_API_BASE}/baskets/${encodeURIComponent(basketIdent)}/packages`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          package_id: packageId,
+          package_id: selected.packageId,
           quantity: 1,
         }),
       }
