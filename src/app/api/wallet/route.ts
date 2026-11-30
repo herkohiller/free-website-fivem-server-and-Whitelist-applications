@@ -16,7 +16,7 @@ export async function GET() {
     if (sessionUser.email) orConditions.push({ email: sessionUser.email });
 
     if (orConditions.length === 0) {
-      return NextResponse.json({ coins: 0, playtimeMinutes: 0, availablePoints: 0 });
+      return NextResponse.json({ coins: 0, playtimeMinutes: 0, availablePoints: 0, progressMinutes: 0 });
     }
 
     const dbUser = await prisma.user.findFirst({
@@ -25,13 +25,14 @@ export async function GET() {
     });
 
     if (!dbUser) {
-      return NextResponse.json({ coins: 0, playtimeMinutes: 0, availablePoints: 0 });
+      return NextResponse.json({ coins: 0, playtimeMinutes: 0, availablePoints: 0, progressMinutes: 0 });
     }
 
     return NextResponse.json({
       coins: dbUser.coins,
       playtimeMinutes: dbUser.playtimeMinutes,
       availablePoints: Math.floor(dbUser.playtimeMinutes / 120),
+      progressMinutes: dbUser.playtimeMinutes % 120,
     });
   } catch {
     return NextResponse.json({ error: "Viga andmete laadimisel" }, { status: 500 });
