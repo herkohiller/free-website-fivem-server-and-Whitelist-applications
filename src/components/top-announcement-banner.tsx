@@ -36,25 +36,29 @@ export function TopAnnouncementBanner({
   const currentMessage = validMessages[index % validMessages.length];
 
   return (
-    <div className="relative flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-500/25 bg-gradient-to-r from-rose-950/40 via-zinc-900/75 to-zinc-900/75 px-4 py-3 shadow-lg backdrop-blur-xl">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-rose-500/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-rose-300 ring-1 ring-inset ring-rose-500/30">
+    <div className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900/80 via-zinc-900/60 to-zinc-950/80 px-5 py-3.5 shadow-2xl backdrop-blur-2xl">
+      {/* Värvilised kumad nagu Serveri Poe lehel */}
+      <div className="pointer-events-none absolute -left-10 -top-10 h-32 w-32 rounded-full bg-rose-500/15 blur-2xl" />
+      <div className="pointer-events-none absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-amber-500/15 blur-2xl" />
+
+      <div className="relative flex min-w-0 flex-1 items-center gap-3">
+        <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-rose-300">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-400" />
           TEADAANNE
         </span>
 
-        <p className="truncate text-xs font-medium text-zinc-200 sm:text-sm">
+        <p className="truncate bg-gradient-to-r from-white via-zinc-100 to-amber-200 bg-clip-text text-xs font-bold text-transparent sm:text-sm">
           {currentMessage}
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="relative flex shrink-0 items-center gap-2">
         {ctaLabel && ctaUrl ? (
           <Link
             href={ctaUrl}
             target={ctaUrl.startsWith("http") ? "_blank" : undefined}
             rel={ctaUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-            className="rounded-xl bg-rose-600/90 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-rose-500"
+            className="rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 px-3.5 py-1.5 text-xs font-black text-white shadow-md shadow-rose-600/20 transition hover:opacity-95"
           >
             {ctaLabel} →
           </Link>
@@ -64,7 +68,7 @@ export function TopAnnouncementBanner({
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Sulge teadaanne"
-          className="rounded-lg p-1 text-zinc-500 transition hover:bg-white/5 hover:text-zinc-300"
+          className="rounded-lg p-1 text-zinc-400 transition hover:bg-white/10 hover:text-white"
         >
           ✕
         </button>
