@@ -30,8 +30,9 @@ export function Header() {
 
   const navLinks = [
     { href: "/", label: "Avaleht", icon: "🏠" },
-    { href: "/pood", label: "Pood", icon: "🛒" },
     { href: "/rules", label: "Reeglid", icon: "📜" },
+    { href: "/pood", label: "Pood", icon: "🛒" },
+    { href: "/eritellimus", label: "Eritellimus", icon: "🚗" },
     { href: "/applications", label: "Minu avaldused", icon: "📄" },
     { href: "/tickets", label: "Minu ticketid", icon: "🎫" },
     { href: "/apply", label: branding.whitelistNavLabel || "Whitelist", icon: "✍️" },
