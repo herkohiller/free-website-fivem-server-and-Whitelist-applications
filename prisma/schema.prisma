@@ -262,7 +262,13 @@ model AuditLog {
   @@index([actorUserId])
   @@index([createdAt])
 }
-
+model CustomOrder {
+  id          String   @id @default(cuid())
+  icCode      String
+  title       String
+  orderLink   String
+  createdAt   DateTime @default(now())
+}
 model DiscordOnlineSnapshot {
   guildId   String   @id
   userIds   Json
