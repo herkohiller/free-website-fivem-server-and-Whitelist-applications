@@ -32,14 +32,17 @@ export async function POST(req: Request) {
       name?: string;
     };
 
+    const orConditions = [];
+    if (sessionUser.discordId) orConditions.push({ discordId: sessionUser.discordId });
+    if (sessionUser.id) orConditions.push({ id: sessionUser.id });
+    if (sessionUser.email) orConditions.push({ email: sessionUser.email });
+
+    if (orConditions.length === 0) {
+      return NextResponse.json({ error: "Kasutaja tunnust ei leitud." }, { status: 400 });
+    }
+
     const dbUser = await prisma.user.findFirst({
-      where: {
-        OR: [
-          ...(sessionUser.discordId ? [{ discordId: sessionUser.discordId }] :),
-          ...(sessionUser.id ? [{ id: sessionUser.id }] :),
-          ...(sessionUser.email ? [{ email: sessionUser.email }] :),
-        ],
-      },
+      where: { OR: orConditions },
     });
 
     if (!dbUser) {
