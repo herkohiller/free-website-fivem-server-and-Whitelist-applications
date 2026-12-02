@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0404;
+  --background: #080405;
   --foreground: #fafafa;
   --accent: #f59e0b;
   --accent-hover: #d97706;
@@ -22,16 +22,27 @@ body,
 html.dark body {
   min-height: 100vh;
   background-color: #080405 !important;
-  background-image: linear-gradient(135deg, #330808 0%, #160506 45%, #070709 100%) !important;
+  background-image: linear-gradient(135deg, #380909 0%, #170506 45%, #070709 100%) !important;
   background-attachment: fixed !important;
   color: #fafafa;
 }
 
-/* Teeb peamised konteinerid läbipaistvaks, et punane taust välja paistaks */
+/* Hoiab vana taustapildi peidus */
+body::before,
+body::after,
+div[style*="taust"] {
+  background-image: none !important;
+  display: none !important;
+}
+
+/* Eemaldab vana gradiendi, kuid jätab tausta läbipaistvaks, et uus punane gradient paistaks */
+div[class*="radial-gradient"],
+div[class*="from-rose"],
+div[class*="via-zinc"],
 main,
 main > div {
-  background-color: transparent !important;
   background-image: none !important;
+  background-color: transparent !important;
 }
 
 input, textarea, select {
