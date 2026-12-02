@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
+  --background: #090a0f;
   --foreground: #fafafa;
   --accent: #f59e0b;
   --accent-hover: #d97706;
@@ -21,11 +21,10 @@ body,
 .dark body,
 html.dark body {
   min-height: 100vh;
-  background-color: #09090b !important;
+  background-color: #090a0f !important;
   background-image: 
-    radial-gradient(ellipse 75% 40% at 50% -5%, rgba(225, 29, 72, 0.16), transparent),
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 24px 24px !important;
+    radial-gradient(circle at 20% 0%, rgba(225, 29, 72, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(30, 58, 138, 0.22), transparent 50%) !important;
   background-attachment: fixed !important;
   color: #fafafa;
 }
