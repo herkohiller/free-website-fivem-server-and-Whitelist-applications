@@ -5,6 +5,7 @@ import { getBrandingSettings } from "@/lib/site-settings";
 import { TopCitizensCard } from "@/components/top-citizens-card";
 import { CitizenIdCard } from "@/components/citizen-id-card";
 import { TopAnnouncementBanner } from "@/components/top-announcement-banner";
+
 export const dynamic = "force-dynamic";
 
 type FivemPlayer = {
@@ -131,26 +132,235 @@ export default async function HomePage() {
   const branding = await getBrandingSettings();
 
   if (!session?.user) {
+    const serverInfo = await getFivemServerInfo(branding.fivemServerDetailId);
+    const connectCommand = serverInfo.connectCode
+      ? `connect cfx.re/join/${serverInfo.connectCode}`
+      : "connect play.streetsofsa.ee";
+    const fillPercent = Math.min(
+      100,
+      Math.round((serverInfo.players / (serverInfo.maxPlayers || 64)) * 100)
+    );
+
     return (
-      <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-zinc-950 px-4 text-center text-white">
+      <div className="relative min-h-screen w-full overflow-x-hidden bg-zinc-950 text-white selection:bg-rose-500 selection:text-white">
         <div
-          className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
+          className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-35"
           style={{ backgroundImage: "url('/taust2.png')" }}
         />
+        <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-zinc-950/75 via-zinc-950/85 to-zinc-950" />
 
-        <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-zinc-950/70 via-zinc-950/85 to-zinc-950" />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-28 pb-20">
+          {/* HERO SEKTSIOON */}
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Vasak pool */}
+            <div className="space-y-6 lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-400">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-rose-500" />
+                Streets of San Andreas RP
+              </div>
 
-        <div className="relative z-10 mx-auto max-w-4xl">
-          <h1 className="text-4xl font-black uppercase tracking-tight sm:text-6xl md:text-7xl">
-            <span className="text-white">STREETS OF </span>
-            <span className="text-rose-500">SAN ANDREAS</span>
-          </h1>
+              <h1 className="text-5xl font-black uppercase tracking-tight leading-[1.05] sm:text-6xl md:text-7xl">
+                SINU UUS ELU <br />
+                <span className="text-rose-500">ALGAB SIIN</span>
+              </h1>
 
-          <div className="mx-auto mt-6 flex max-w-2xl items-center justify-center gap-3 text-sm italic text-zinc-300 sm:text-base">
-            <span className="h-5 w-0.5 shrink-0 bg-rose-500" />
-            <p>&ldquo;Sinu lugu, sinu valikud, sinu linn — liitu meiega juba täna!&rdquo;</p>
-            <span className="h-5 w-0.5 shrink-0 bg-rose-500" />
+              <div className="flex max-w-xl items-center gap-3 text-sm text-zinc-300 sm:text-base">
+                <span className="h-10 w-0.5 shrink-0 bg-rose-500" />
+                <p>
+                  &ldquo;Sinu lugu, sinu valikud, sinu linn — liitu meiega juba täna!&rdquo; Koge tõelist rollimängu ja kujunda tulevikku koos aktiivse kogukonnaga.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Link
+                  href="/api/auth/signin"
+                  className="rounded-xl bg-rose-600 px-8 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500"
+                >
+                  Alusta mängimist
+                </Link>
+                <Link
+                  href="/rules"
+                  className="rounded-xl border border-white/10 bg-zinc-900/70 px-8 py-4 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-md transition hover:bg-white/10"
+                >
+                  Loe reegleid
+                </Link>
+              </div>
+            </div>
+
+            {/* Parem pool: Reaalajas Serveri Staatus */}
+            <div className="lg:col-span-5">
+              <div className="space-y-6 rounded-2xl border border-white/10 bg-zinc-900/70 p-7 shadow-2xl backdrop-blur-xl">
+                <div>
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                    Server Status:
+                  </p>
+                  {serverInfo.online ? (
+                    <div className="flex items-center gap-3">
+                      <span className="text-3xl font-black tracking-wide text-emerald-400">
+                        ONLINE
+                      </span>
+                      <span className="h-3.5 w-3.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-3">
+                      <span className="text-3xl font-black tracking-wide text-rose-500">
+                        OFFLINE
+                      </span>
+                      <span className="h-3.5 w-3.5 rounded-full bg-rose-500" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Mängijate loendur */}
+                <div className="space-y-2">
+                  <div className="flex justify-between text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <span>Mängijaid:</span>
+                    <span className="text-sm text-white">
+                      <strong>{serverInfo.players}</strong> / {serverInfo.maxPlayers}
+                    </span>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                    <div
+                      className="h-full rounded-full bg-rose-500 transition-all duration-500"
+                      style={{ width: `${fillPercent}%` }}
+                    />
+                  </div>
+                </div>
+
+                {/* Kiirühendus */}
+                <div className="border-t border-white/10 pt-4">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                    Kiirühendus
+                  </p>
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-zinc-950/80 p-2 pl-4">
+                    <code className="truncate font-mono text-xs text-zinc-200 sm:text-sm">
+                      {connectCommand}
+                    </code>
+                    <a
+                      href={
+                        serverInfo.connectCode
+                          ? `fivem://connect/cfx.re/join/${serverInfo.connectCode}`
+                          : "/api/auth/signin"
+                      }
+                      className="shrink-0 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold uppercase text-white transition hover:bg-rose-500"
+                    >
+                      Ühendu
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+
+          {/* MIS ON STREETS OF SAN ANDREAS? */}
+          <div className="mt-24">
+            <h2 className="mb-8 text-2xl font-extrabold uppercase tracking-wide">
+              Mis on <span className="text-rose-500">Streets of San Andreas?</span>
+            </h2>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {/* Kaart 1 */}
+              <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500">
+                  <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold uppercase">Majandus ja ärid</h3>
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  Loo oma impeerium ausa töö, strateegiliste äriotsuste või kavalate investeeringutega.
+                </p>
+              </div>
+
+              {/* Kaart 2 */}
+              <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500">
+                  <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold uppercase">Gängid ja allilm</h3>
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  Pane kokku oma punt, valitse tänavaid ja tee suuri tegusid mustal turul.
+                </p>
+              </div>
+
+              {/* Kaart 3 */}
+              <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500">
+                  <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold uppercase">Võim ja seadus</h3>
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  Liitu politsei, kiirabi või valitsusega. Hoia korda ja päästa elusid.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* KUIDAS LIITUDA? */}
+          <div className="mt-20">
+            <h2 className="mb-8 text-2xl font-extrabold uppercase tracking-wide">
+              Kuidas liituda?
+            </h2>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-7 backdrop-blur-md">
+                <span className="text-3xl font-black text-rose-500">01</span>
+                <h3 className="mt-3 text-lg font-bold uppercase">Liitu Discordiga</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Logi sisse oma Discordi kontoga ja liitu meie kogukonna serveriga.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-7 backdrop-blur-md">
+                <span className="text-3xl font-black text-rose-500">02</span>
+                <h3 className="mt-3 text-lg font-bold uppercase">Vali oma tee</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Esita kodaniku avaldus (Whitelist) ja loo oma tegelaskuju.
+                </p>
+              </div>
+
+              <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-white/10 bg-zinc-900/60 p-7 backdrop-blur-md">
+                <div>
+                  <span className="text-3xl font-black text-rose-500">03</span>
+                  <h3 className="mt-3 text-lg font-bold uppercase">Astu linna</h3>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    Käivita FiveM, ühendu serveriga ja alusta oma lugu.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-zinc-950/80 p-2 pl-3">
+                  <code className="truncate font-mono text-xs text-zinc-300">
+                    {connectCommand}
+                  </code>
+                  <a
+                    href={
+                      serverInfo.connectCode
+                        ? `fivem://connect/cfx.re/join/${serverInfo.connectCode}`
+                        : "/api/auth/signin"
+                    }
+                    className="shrink-0 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold uppercase text-white transition hover:bg-rose-500"
+                  >
+                    Liitu
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* JALUS */}
+          <footer className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
+            <div className="flex items-center gap-2">
+              <span>Serveri staatus:</span>
+              <span className={serverInfo.online ? "font-semibold text-emerald-400" : "font-semibold text-rose-500"}>
+                ● {serverInfo.online ? "Online" : "Offline"}
+              </span>
+              <span>| Mängijaid: {serverInfo.players}/{serverInfo.maxPlayers}</span>
+            </div>
+            <div>Streets of San Andreas &copy; 2026</div>
+          </footer>
         </div>
       </div>
     );
@@ -207,7 +417,7 @@ export default async function HomePage() {
     ? `SSA-${approvedChar.id.slice(-4).toUpperCase()}`
     : "MÄÄRAMATA";
 
-      const initialCitizens = topCitizensRaw.map((m) => ({
+  const initialCitizens = topCitizensRaw.map((m) => ({
     id: m.id,
     name: m.applications.at(0)?.inGameName || m.username,
     sub: m.username,
@@ -240,31 +450,29 @@ export default async function HomePage() {
   const propertyName = myUserRecord?.propertyName || "Puudub";
 
   return (
-
     <div className="relative min-h-screen w-full overflow-x-hidden bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
         style={{ backgroundImage: "url('/taust2.png')" }}
       />
-           <div className="relative z-10 mx-auto max-w-7xl space-y-6">
+      <div className="relative z-10 mx-auto max-w-7xl space-y-6">
         <TopAnnouncementBanner
           enabled={branding.topBannerEnabled ?? true}
-                   messages={
+          messages={
             branding.topBannerMessages && branding.topBannerMessages.length > 0
               ? branding.topBannerMessages
               : [
                   "Streets of San Andreas arendus on täies hoos — liitu meie Discordiga!",
                   "Whitelist avaldused on avatud! Esita oma taotlus juba täna.",
-
                 ]
           }
-                    ctaLabel={branding.topBannerCtaLabel}
+          ctaLabel={branding.topBannerCtaLabel}
           ctaUrl={branding.topBannerCtaUrl}
         />
         <header className="flex flex-col justify-between gap-4 rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center">
           <div className="flex items-center gap-4">
             {session.user.image ? (
-                    <img
+              <img
                 src={session.user.image}
                 alt=""
                 className="h-14 w-14 rounded-2xl object-cover ring-2 ring-white/15"
@@ -292,7 +500,7 @@ export default async function HomePage() {
 
           <div className="flex flex-wrap gap-2.5">
             <Link
-            href="/apply"
+              href="/apply"
               className="rounded-2xl bg-rose-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500"
             >
               + Taotle Whitelisti
@@ -505,7 +713,7 @@ export default async function HomePage() {
                 </span>
               </div>
 
-                            <div className="mt-4 rounded-2xl border border-white/5 bg-black/30 p-4">
+              <div className="mt-4 rounded-2xl border border-white/5 bg-black/30 p-4">
                 <p className="text-xs text-zinc-400">Mängijaid linnas</p>
                 <p className="mt-1 text-3xl font-black text-white">
                   {serverInfo.players}
@@ -530,7 +738,7 @@ export default async function HomePage() {
               )}
             </section>
 
-                       <TopCitizensCard
+            <TopCitizensCard
               initialCitizens={initialCitizens}
               initialMyHours={initialMyHours}
             />
