@@ -167,7 +167,7 @@ export default async function HomePage() {
               <div className="flex max-w-xl items-center gap-3 text-sm text-zinc-300 sm:text-base">
                 <span className="h-12 w-0.5 shrink-0 bg-rose-500" />
                 <p>
-                  Väsinud nädalatepikkusest ootamisest ja poolikutest süsteemidest? Streets of San Andreas pakub kiiret tuge ja läbimõeldud mänguelamust loo oma karakter ja astu linna juba täna!
+                  Väsinud nädalatepikkusest ootamisest ja poolikutest süsteemidest? Streets of San Andreas pakub kiiret tuge ja läbimõeldud mänguelamust — loo oma karakter ja astu linna juba täna!
                 </p>
               </div>
 
@@ -266,9 +266,9 @@ export default async function HomePage() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold uppercase">Majandus ja ärid</h3>
+                <h3 className="text-xl font-bold uppercase">Majandus ja karjäär</h3>
                 <p className="text-sm leading-relaxed text-zinc-400">
-                  Loo oma impeerium ausa töö, strateegiliste äriotsuste või kavalate investeeringutega.
+                  Unusta igav ja üksluine rahateenimine — meie linnas ootab sind läbimõeldud ja tasakaalus majandussüsteem, kus iga teenitud dollar omab päris väärtust. Alusta oma teekonda ausast tööst, proovi erinevaid ameteid ja kogu kapitali, et lubada endale paremat elu. Soeta unistuste sõidukeid, osta päris oma kinnisvara ning tee nutikaid tehinguid teiste kodanikega, et kasvatada oma varandust ja kindlustada oma tulevik linnas.
                 </p>
               </div>
 
@@ -281,7 +281,7 @@ export default async function HomePage() {
                 </div>
                 <h3 className="text-xl font-bold uppercase">Gängid ja allilm</h3>
                 <p className="text-sm leading-relaxed text-zinc-400">
-                  Pane kokku oma punt, valitse tänavaid ja tee suuri tegusid mustal turul.
+                  Tänavaelu ei ole siin lihtsalt tühjad lubadused, vaid täielikult toimiv ja läbimõeldud crew-süsteem, kus sinu tegudel on päris tagajärjed. Pane kokku oma usaldusväärne seltskond, võitle väärtuslike territooriumite nimel ja haara kontroll linna varjatud musta turu üle. Planeeri koos tiimiga kõrge riskiga rööve, tegele salakaubandusega ning tõesta kogu linnale, kes tegelikult tänavaid valitseb.
                 </p>
               </div>
 
@@ -294,7 +294,7 @@ export default async function HomePage() {
                 </div>
                 <h3 className="text-xl font-bold uppercase">Võim ja seadus</h3>
                 <p className="text-sm leading-relaxed text-zinc-400">
-                  Liitu politsei, kiirabi või valitsusega. Hoia korda ja päästa elusid.
+                  Kui soovid hoida linna turvalisena ja päästa elusid, ootavad sind ees põhjalikult üles ehitatud riigiasutused. Liitu politseijaoskonnaga, et uurida keerulisi kuritegusid ja pidada kinni linna ohtlikumaid kurjategijaid, või astu kiirabi ridadesse, kus iga sekund loeb inimelu päästmisel. Lisaks on sul võimalus kaasa rääkida linna juhtimises ja kujundada seadusi, mis mõjutavad iga kodaniku igapäevaelu.
                 </p>
               </div>
             </div>
