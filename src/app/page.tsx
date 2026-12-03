@@ -31,10 +31,13 @@ async function getFivemServerInfo(
   }
 
   try {
-    const res = await fetch(`https://fivem.net{encodeURIComponent(code)}`, {
-      headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-      cache: "no-store",
-    });
+       const res = await fetch(
+            "https://" + "servers-frontend.fivem.net" + "/api/servers/single/" + encodeURIComponent(code),
+      {
+        headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+        cache: "no-store",
+      }
+    );
     if (!res.ok) {
       return { online: false, players: 0, maxPlayers: 48, connectCode: code, topPlayers: [] };
     }
