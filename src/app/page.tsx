@@ -132,11 +132,20 @@ export default async function HomePage() {
                     <div className="h-full rounded-full bg-rose-500 transition-all duration-500" style={{ width: `${fillPercent}%` }} />
                   </div>
                 </div>
-                <div className="border-t border-white/10 pt-4">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">Kiirühendus</p>
+                               <div className="border-t border-white/10 pt-4">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">
+                    Kiirühendus
+                  </p>
                   <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-zinc-950/80 p-2 pl-4">
-                    <code className="truncate font-mono text-xs text-zinc-200 sm:text-sm">{connectCommand}</code>
-                    <a href={`fivem://connect/cfx.re/join/${activeCode}`} className="shrink-0 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold uppercase text-white transition hover:bg-rose-500">Ühendu</a>
+                    <code className="truncate font-mono text-xs text-zinc-200 sm:text-sm">
+                      {connectCommand}
+                    </code>
+                    <a
+                      href={`fivem://connect/cfx.re/join/${activeCode}`}
+                      className="shrink-0 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold uppercase text-white transition hover:bg-rose-500"
+                    >
+                      Ühendu
+                    </a>
                   </div>
                 </div>
               </div>
@@ -144,17 +153,101 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-24">
-            <h2 className="mb-8 text-2xl font-extrabold uppercase tracking-wide">Mis on <span className="text-rose-500">Streets of San Andreas?</span></h2>
+            <h2 className="mb-8 text-2xl font-extrabold uppercase tracking-wide">
+              Mis on <span className="text-rose-500">Streets of San Andreas?</span>
+            </h2>
+
             <div className="grid gap-6 md:grid-cols-3">
               <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-xl font-black text-rose-500">$</div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-xl font-black text-rose-500">
+                  $
+                </div>
                 <h3 className="text-xl font-bold uppercase">Majandus ja karjäär</h3>
-                <p className="text-sm leading-relaxed text-zinc-400">Unusta igav ja üksluine rahateenimine — meie linnas ootab sind läbimõeldud ja tasakaalus majandussüsteem, kus iga teenitud dollar omab päris väärtust. Alusta oma teekonda ausast tööst, proovi erinevaid ameteid ja kogu kapitali, et lubada endale paremat elu. Soeta unistuste sõidukeid, osta päris oma kinnisvara ning tee nutikaid tehinguid teiste kodanikega, et kasvatada oma varandust ja kindlustada oma tulevik linnas.</p>
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  Unusta igav ja üksluine rahateenimine — meie linnas ootab sind läbimõeldud ja tasakaalus majandussüsteem, kus iga teenitud dollar omab päris väärtust. Alusta oma teekonda ausast tööst, proovi erinevaid ameteid ja kogu kapitali, et lubada endale paremat elu. Soeta unistuste sõidukeid, osta päris oma kinnisvara ning tee nutikaid tehinguid teiste kodanikega, et kasvatada oma varandust ja kindlustada oma tulevik linnas.
+                </p>
               </div>
+
               <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-xl font-black text-rose-500">⚡</div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-xl font-black text-rose-500">
+
+                </div>
                 <h3 className="text-xl font-bold uppercase">Gängid ja allilm</h3>
-```tsx
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  Tänavaelu ei ole siin lihtsalt tühjad lubadused, vaid täielikult toimiv ja läbimõeldud crew-süsteem, kus sinu tegudel on päris tagajärjed. Pane kokku oma usaldusväärne seltskond, võitle väärtuslike territooriumite nimel ja haara kontroll linna varjatud musta turu üle. Planeeri koos tiimiga kõrge riskiga rööve, tegele salakaubandusega ning tõesta kogu linnale, kes tegelikult tänavaid valitseb.
+                </p>
+              </div>
+
+              <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-xl font-black text-rose-500">
+                  ★
+                </div>
+                <h3 className="text-xl font-bold uppercase">Võim ja seadus</h3>
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  Kui soovid hoida linna turvalisena ja päästa elusid, ootavad sind ees põhjalikult üles ehitatud riigiasutused. Liitu politseijaoskonnaga, et uurida keerulisi kuritegusid ja pidada kinni linna ohtlikumaid kurjategijaid, või astu kiirabi ridadesse, kus iga sekund loeb inimelu päästmisel. Lisaks on sul võimalus kaasa rääkida linna juhtimises ja kujundada seadusi, mis mõjutavad iga kodaniku igapäevaelu.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-20">
+            <h2 className="mb-8 text-2xl font-extrabold uppercase tracking-wide">
+              Kuidas liituda?
+            </h2>
+            <div className="grid gap-6 md:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-7 backdrop-blur-md">
+                <span className="text-3xl font-black text-rose-500">01</span>
+                <h3 className="mt-3 text-lg font-bold uppercase">Liitu Discordiga</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Logi sisse oma Discordi kontoga ja liitu meie kogukonna serveriga.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-7 backdrop-blur-md">
+                <span className="text-3xl font-black text-rose-500">02</span>
+                <h3 className="mt-3 text-lg font-bold uppercase">Vali oma tee</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Esita kodaniku avaldus (Whitelist) ja loo oma tegelaskuju.
+                </p>
+              </div>
+
+              <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-white/10 bg-zinc-900/60 p-7 backdrop-blur-md">
+                <div>
+                  <span className="text-3xl font-black text-rose-500">03</span>
+                  <h3 className="mt-3 text-lg font-bold uppercase">Astu linna</h3>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    Käivita FiveM, ühendu serveriga ja alusta oma lugu.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-zinc-950/80 p-2 pl-3">
+                  <code className="truncate font-mono text-xs text-zinc-300">
+                    {connectCommand}
+                  </code>
+                  <a
+                    href={`fivem://connect/cfx.re/join/${activeCode}`}
+                    className="shrink-0 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold uppercase text-white transition hover:bg-rose-500"
+                  >
+                    Liitu
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
+            <div className="flex items-center gap-2">
+              <span>Serveri staatus:</span>
+              <span className={serverInfo.online ? "font-semibold text-emerald-400" : "font-semibold text-rose-500"}>
+                ● {serverInfo.online ? "Online" : "Offline"}
+              </span>
+              <span>| Mängijaid: {serverInfo.players}/{serverInfo.maxPlayers}</span>
+            </div>
+            <div>Streets of San Andreas &copy; 2026</div>
+          </footer>
+        </div>
+      </div>
+    );
+  }
   const resolved = await resolveSessionUserId(session);
   const userId = resolved.ok ? resolved.userId : null;
 
