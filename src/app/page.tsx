@@ -165,9 +165,9 @@ export default async function HomePage() {
               </h1>
 
               <div className="flex max-w-xl items-center gap-3 text-sm text-zinc-300 sm:text-base">
-                <span className="h-10 w-0.5 shrink-0 bg-rose-500" />
+                <span className="h-12 w-0.5 shrink-0 bg-rose-500" />
                 <p>
-                  &ldquo;Sinu lugu, sinu valikud, sinu linn — liitu meiega juba täna!&rdquo; Koge tõelist rollimängu ja kujunda tulevikku koos aktiivse kogukonnaga.
+                  Väsinud nädalatepikkusest ootamisest ja poolikutest süsteemidest? Streets of San Andreas pakub kiiret tuge ja läbimõeldud mänguelamust — loo oma karakter ja astu linna juba täna!
                 </p>
               </div>
 
