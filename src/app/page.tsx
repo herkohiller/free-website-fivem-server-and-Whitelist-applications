@@ -26,70 +26,36 @@ async function getFivemServerInfo(
   serverCode: string | null | undefined
 ): Promise<FivemServerInfo> {
   const code = (serverCode || "zjo97p5").trim().replace(/^cfx\.re\/join\//i, "");
-  const emptyPlayers: Array<FivemPlayer> = [];
-
   if (!code) {
-    return {
-      online: false,
-      players: 0,
-      maxPlayers: 48,
-      connectCode: "",
-      topPlayers: emptyPlayers,
-    };
+    return { online: false, players: 0, maxPlayers: 48, connectCode: "", topPlayers: [] };
   }
 
   try {
-    const apiUrl = `https://fivem.net{encodeURIComponent(code)}`;
-    const res = await fetch(apiUrl, {
-      headers: {
-        "User-Agent": "Mozilla/5.0",
-        Accept: "application/json",
-      },
+    const res = await fetch(`https://fivem.net{encodeURIComponent(code)}`, {
+      headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
       cache: "no-store",
     });
-
     if (!res.ok) {
-      return {
-        online: false,
-        players: 0,
-        maxPlayers: 48,
-        connectCode: code,
-        topPlayers: emptyPlayers,
-      };
+      return { online: false, players: 0, maxPlayers: 48, connectCode: code, topPlayers: [] };
     }
 
-    const json = (await res.json()) as {
-      Data?: {
-        clients?: number;
-        sv_maxclients?: number;
-        players?: Array<{ name?: string; id?: number; ping?: number }>;
-      };
-    };
-
-    const data = json.Data;
+    const json = await res.json();
+    const data = json?.Data;
     const rawPlayers = Array.isArray(data?.players) ? data.players : [];
 
     return {
       online: true,
-      players:
-        typeof data?.clients === "number" ? data.clients : rawPlayers.length,
-      maxPlayers:
-        typeof data?.sv_maxclients === "number" ? data.sv_maxclients : 48,
+      players: typeof data?.clients === "number" ? data.clients : rawPlayers.length,
+      maxPlayers: typeof data?.sv_maxclients === "number" ? data.sv_maxclients : 48,
       connectCode: code,
-      topPlayers: rawPlayers.slice(0, 10).map((p, i) => ({
+      topPlayers: rawPlayers.slice(0, 10).map((p: { name?: string; id?: number; ping?: number }, i: number) => ({
         name: p.name || `Mängija #${i + 1}`,
         id: p.id ?? i + 1,
         ping: p.ping ?? 0,
       })),
     };
   } catch {
-    return {
-      online: false,
-      players: 0,
-      maxPlayers: 48,
-      connectCode: code,
-      topPlayers: emptyPlayers,
-    };
+    return { online: false, players: 0, maxPlayers: 48, connectCode: code, topPlayers: [] };
   }
 }
 
