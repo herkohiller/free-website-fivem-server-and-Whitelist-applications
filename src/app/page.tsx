@@ -418,3 +418,95 @@ export default async function HomePage() {
                         <p className="text-sm font-bold text-white">Whitelist · {app.inGameName}</p>
                         <p className="text-xs text-zinc-500">{new Date(app.createdAt).toLocaleDateString("et-EE")}</p>
                       </div>
+                      <div className="flex items-center gap-3">
+                        {getStatusBadge(app.status)}
+                        <Link
+                          href="/applications"
+                          className="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-white/10"
+                        >
+                          Vaata
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+
+                  {userStaffApplications.map((staffApp) => (
+                    <div
+                      key={staffApp.id}
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/5 bg-white/[0.03] px-4 py-3"
+                    >
+                      <div>
+                        <p className="text-sm font-bold text-white">
+                          Meeskonna avaldus
+                        </p>
+                        <p className="text-xs text-zinc-500">
+                          {new Date(staffApp.createdAt).toLocaleDateString("et-EE")}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        {getStatusBadge(staffApp.status)}
+                        <Link
+                          href="/applications"
+                          className="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-white/10"
+                        >
+                          Vaata
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
+
+          <div className="space-y-6 lg:col-span-4">
+            <section className="rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl">
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+                  FIVEM SERVER
+                </p>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    serverInfo.online
+                      ? "bg-emerald-500/15 text-emerald-300"
+                      : "bg-zinc-800 text-zinc-400"
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      serverInfo.online ? "bg-emerald-400 animate-pulse" : "bg-zinc-500"
+                    }`}
+                  />
+                  {serverInfo.online ? "Online" : "Offline"}
+                </span>
+              </div>
+
+              <div className="mt-4 rounded-2xl border border-white/5 bg-black/30 p-4">
+                <p className="text-xs text-zinc-400">Mängijaid linnas</p>
+                <p className="mt-1 text-3xl font-black text-white">
+                  {serverInfo.players}
+                  <span className="text-lg font-normal text-zinc-500">
+                    {" "}
+                    / {serverInfo.maxPlayers}
+                  </span>
+                </p>
+              </div>
+
+              <a
+                href={`fivem://connect/cfx.re/join/${serverInfo.connectCode || "zjo97p5"}`}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-500"
+              >
+                Ühenda serveriga ▶
+              </a>
+            </section>
+
+            <TopCitizensCard
+              initialCitizens={initialCitizens}
+              initialMyHours={initialMyHours}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
