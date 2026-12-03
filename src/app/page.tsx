@@ -248,4 +248,242 @@ export default async function HomePage() {
 
             <div className="grid gap-6 md:grid-cols-3">
               <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500">
+      <div className="mt-20">
+            <h2 className="mb-8 text-2xl font-extrabold uppercase tracking-wide">
+              Kuidas liituda?
+            </h2>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-7 backdrop-blur-md">
+                <span className="text-3xl font-black text-rose-500">01</span>
+                <h3 className="mt-3 text-lg font-bold uppercase">Liitu Discordiga</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Logi sisse oma Discordi kontoga ja liitu meie kogukonna serveriga.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-7 backdrop-blur-md">
+                <span className="text-3xl font-black text-rose-500">02</span>
+                <h3 className="mt-3 text-lg font-bold uppercase">Vali oma tee</h3>
+                <p className="mt-2 text-sm text-zinc-400">
+                  Esita kodaniku avaldus (Whitelist) ja loo oma tegelaskuju.
+                </p>
+              </div>
+
+              <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-white/10 bg-zinc-900/60 p-7 backdrop-blur-md">
+                <div>
+                  <span className="text-3xl font-black text-rose-500">03</span>
+                  <h3 className="mt-3 text-lg font-bold uppercase">Astu linna</h3>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    Käivita FiveM, ühendu serveriga ja alusta oma lugu.
+                  </p>
+                </div>
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-zinc-950/80 p-2 pl-3">
+                  <code className="truncate font-mono text-xs text-zinc-300">
+                    {connectCommand}
+                  </code>
+                  <a
+                    href={`fivem://connect/cfx.re/join/${activeCode}`}
+                    className="shrink-0 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold uppercase text-white transition hover:bg-rose-500"
+                  >
+                    Liitu
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
+            <div className="flex items-center gap-2">
+              <span>Serveri staatus:</span>
+              <span className={serverInfo.online ? "font-semibold text-emerald-400" : "font-semibold text-rose-500"}>
+                ● {serverInfo.online ? "Online" : "Offline"}
+              </span>
+              <span>| Mängijaid: {serverInfo.players}/{serverInfo.maxPlayers}</span>
+            </div>
+            <div>Streets of San Andreas &copy; 2026</div>
+          </footer>
+        </div>
+      </div>
+    );
+  }
+
+  const resolved = await resolveSessionUserId(session);
+  const userId = resolved.ok ? resolved.userId : null;
+
+  const userApplications = userId
+    ? await prisma.application.findMany({
+        where: { userId },
+        orderBy: { createdAt: "desc" },
+      })
+    : await prisma.application.findMany({
+        where: { id: "__none__" },
+      });
+
+  const userStaffApplications = userId
+    ? await prisma.staffApplication.findMany({
+        where: { userId },
+        orderBy: { createdAt: "desc" },
+      })
+    : await prisma.staffApplication.findMany({
+        where: { id: "__none__" },
+      });
+
+  const [topCitizensRaw, totalMembersCount] = await Promise.all([
+    prisma.user.findMany({
+      orderBy: [{ playtimeMinutes: "desc" }, { createdAt: "asc" }],
+      take: 10,
+      select: {
+        id: true,
+        username: true,
+        avatar: true,
+        playtimeMinutes: true,
+        applications: {
+          where: { status: "approved" },
+          take: 1,
+          select: { inGameName: true },
+        },
+      },
+    }),
+    prisma.user.count(),
+  ]);
+
+  const serverInfo = await getFivemServerInfo(branding.fivemServerDetailId);
+
+  const approvedChar =
+    userApplications.find((a) => a.status === "approved") ??
+    userApplications.at(0) ??
+    null;
+
+  const citizenCode = approvedChar
+    ? `SSA-${approvedChar.id.slice(-4).toUpperCase()}`
+    : "MÄÄRAMATA";
+
+  const initialCitizens = topCitizensRaw.map((m) => ({
+    id: m.id,
+    name: m.applications.at(0)?.inGameName || m.username,
+    sub: m.username,
+    hours: Math.floor((m.playtimeMinutes || 0) / 60),
+    avatar: m.avatar,
+  }));
+
+  const myUserRecord = userId
+    ? await prisma.user.findUnique({
+        where: { id: userId },
+        select: {
+          playtimeMinutes: true,
+          vehicleCount: true,
+          propertyName: true,
+          jobApplications: {
+            where: { status: "approved" },
+            orderBy: { updatedAt: "desc" },
+            take: 1,
+            include: {
+              job: { select: { title: true } },
+            },
+          },
+        },
+      })
+    : null;
+
+  const initialMyHours = Math.floor((myUserRecord?.playtimeMinutes || 0) / 60);
+  const activeFaction = myUserRecord?.jobApplications.at(0)?.job?.title || "Puudub";
+  const vehicleCount = myUserRecord?.vehicleCount ?? 0;
+  const propertyName = myUserRecord?.propertyName || "Puudub";
+
+  return (
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
+      <div
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20 blur-sm"
+        style={{ backgroundImage: "url('/taust2.png')" }}
+      />
+      <div className="relative z-10 mx-auto max-w-7xl space-y-6">
+        <TopAnnouncementBanner
+          enabled={branding.topBannerEnabled ?? true}
+          messages={
+            branding.topBannerMessages && branding.topBannerMessages.length > 0
+              ? branding.topBannerMessages
+              : [
+                  "Streets of San Andreas arendus on täies hoos — liitu meie Discordiga!",
+                  "Whitelist avaldused on avatud! Esita oma taotlus juba täna.",
+                ]
+          }
+          ctaLabel={branding.topBannerCtaLabel}
+          ctaUrl={branding.topBannerCtaUrl}
+        />
+        <header className="flex flex-col justify-between gap-4 rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl sm:flex-row sm:items-center">
+          <div className="flex items-center gap-4">
+            {session.user.image ? (
+              <img
+                src={session.user.image}
+                alt=""
+                className="h-14 w-14 rounded-2xl object-cover ring-2 ring-white/15"
+              />
+            ) : (
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/20 text-xl font-black text-rose-400 ring-1 ring-rose-500/30">
+                {(session.user.name || "K").slice(0, 1).toUpperCase()}
+              </div>
+            )}
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-zinc-300">
+                  KODANIKU PORTAAL
+                </span>
+                <span className="text-xs text-zinc-500">•</span>
+                <span className="text-xs text-zinc-400">
+                  {totalMembersCount} liiget kogukonnas
+                </span>
+              </div>
+              <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                Tere, {session.user.name}
+              </h1>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href="/apply"
+              className="rounded-2xl bg-rose-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500"
+            >
+              + Taotle Whitelisti
+            </Link>
+            <Link
+              href="/apply/staff"
+              className="rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-zinc-100 backdrop-blur-md transition hover:border-white/30 hover:bg-white/10"
+            >
+              Kandideeri meeskonda
+            </Link>
+          </div>
+        </header>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-8">
+            <section className="rounded-3xl border border-white/10 bg-zinc-900/55 p-6 shadow-2xl backdrop-blur-xl">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-rose-400">
+                    IDENTITEET
+                  </p>
+                  <h2 className="mt-0.5 text-xl font-bold text-white">
+                    Sinu kodaniku pass
+                  </h2>
+                </div>
+                {approvedChar ? getStatusBadge(approvedChar.status) : null}
+              </div>
+
+              {approvedChar ? (
+                <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-[260px_1fr]">
+                  <CitizenIdCard
+                    inGameName={approvedChar.inGameName}
+                    age={approvedChar.age}
+                    citizenCode={citizenCode}
+                  />
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-3.5">
+                      <p className="text-[11px] uppercase tracking-wider text-zinc-500">
+                        Tegelase nimi
+                      </p>
+                      <p className="mt-1 truncate text-sm font-bold text-white">
+                        {approvedChar.inGameName}
+                      </p>
+                    </div>
