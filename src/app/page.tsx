@@ -148,9 +148,7 @@ export default async function HomePage() {
         <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-zinc-950/75 via-zinc-950/85 to-zinc-950" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 pt-28 pb-20">
-          {/* HERO SEKTSIOON */}
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Vasak pool */}
             <div className="space-y-6 lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-400">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-rose-500" />
@@ -185,7 +183,6 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Parem pool: Reaalajas Serveri Staatus */}
             <div className="lg:col-span-5">
               <div className="space-y-6 rounded-2xl border border-white/10 bg-zinc-900/70 p-7 shadow-2xl backdrop-blur-xl">
                 <div>
@@ -209,7 +206,6 @@ export default async function HomePage() {
                   )}
                 </div>
 
-                {/* Mängijate loendur */}
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-semibold uppercase tracking-wider text-zinc-400">
                     <span>Mängijaid:</span>
@@ -225,7 +221,6 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                {/* Kiirühendus */}
                 <div className="border-t border-white/10 pt-4">
                   <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400">
                     Kiirühendus
@@ -246,11 +241,11 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* MIS ON STREETS OF SAN ANDREAS? */}
           <div className="mt-24">
             <h2 className="mb-8 text-2xl font-extrabold uppercase tracking-wide">
               Mis on <span className="text-rose-500">Streets of San Andreas?</span>
             </h2>
 
             <div className="grid gap-6 md:grid-cols-3">
-              {/* Kaart 1 */}
+              <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500">
