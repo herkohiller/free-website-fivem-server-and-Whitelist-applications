@@ -65,7 +65,7 @@ export async function POST(req: Request) {
         if (itemId === "sosa-audio") {
           endpoint = "/sosa_audio/giveaudio";
         } else if (itemId === "teine-karakter") {
-          endpoint = "/sosa_char/giveslot";
+          endpoint = "/vana-multichar/giveslot";
         }
 
         const fivemRes = await fetch(`${fivemUrl}${endpoint}`, {
@@ -80,7 +80,7 @@ export async function POST(req: Request) {
             const errData = await fivemRes.json();
             if (errData?.error) errorMsg = errData.error;
           } catch {
-            // Kasutame vaikimisi veateadet, kui vastus pole JSON
+            // Kasutame vaikimisi veateadet
           }
           return NextResponse.json({ error: errorMsg }, { status: 502 });
         }
