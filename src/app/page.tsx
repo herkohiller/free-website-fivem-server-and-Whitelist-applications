@@ -98,7 +98,7 @@ export default async function HomePage() {
               </h1>
               <div className="flex max-w-xl items-center gap-3 text-sm text-zinc-300 sm:text-base">
                 <span className="h-12 w-0.5 shrink-0 bg-rose-500" />
-                <p>Väsinud nädalatepikkusest ootamisest ja poolikutest süsteemidest? Streets of San Andreas pakub kiiret tuge ja läbimõeldud mänguelamust — loo oma karakter ja astu linna juba täna!</p>
+                <p>Väsinud nädalatepikkusest ootamisest ja poolikutest süsteemidest? Streets of San Andreas pakub kiiret tuge ja läbimõeldud mänguelamust loo oma karakter ja astu linna juba täna!</p>
               </div>
               <div className="flex flex-wrap gap-4 pt-2">
                 <Link href="/api/auth/signin" className="rounded-xl bg-rose-600 px-8 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500">Alusta mängimist</Link>
