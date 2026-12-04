@@ -2,14 +2,13 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
-const COIN_ITEMS: Record<string, { title: string; cost: number }> = {
+const COIN_ITEMS: Record<string, { title: string; cost: number; autoDeliver?: boolean }> = {
   "teine-karakter": { title: "Teine karakter", cost: 100 },
-  "sosa-audio": { title: "Sosa Audio (/raadio)", cost: 100 },
+  "sosa-audio": { title: "Sosa Audio (/raadio)", cost: 100, autoDeliver: true },
   "ped-character": { title: "Ped Character", cost: 150 },
   "eritellimus": { title: "Imporditud Sõiduk (Eritellimus)", cost: 200 },
   "custom-mlo": { title: "Maja MLO", cost: 300 },
 };
-
 
 export async function POST(req: Request) {
   try {
@@ -47,6 +46,31 @@ export async function POST(req: Request) {
       );
     }
 
+    // Automaatne kättetoimetamine FiveM serverisse (Sosa Audio)
+    if (itemId === "sosa-audio") {
+      if (!dbUser.discordId) {
+        return NextResponse.json({ error: "Sinu kontol puudub ühendatud Discord ID!" }, { status: 400 });
+      }
+
+      const fivemUrl = process.env.FIVEM_SERVER_URL?.trim(); // nt http://123.45.67.89:30120
+      const apiSecret = process.env.FIVEM_API_SECRET?.trim() || "SosaSalajaneVoti2026";
+
+      if (fivemUrl) {
+        const fivemRes = await fetch(`${fivemUrl}/sosa_audio/giveaudio`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ secret: apiSecret, discordId: dbUser.discordId }),
+        });
+
+        if (!fivemRes.ok) {
+          return NextResponse.json(
+            { error: "FiveM serveriga ei saadud ühendust. Proovi hetke pärast uuesti." },
+            { status: 502 }
+          );
+        }
+      }
+    }
+
     const updated = await prisma.user.update({
       where: { id: dbUser.id },
       data: { coins: { decrement: product.cost } },
@@ -60,8 +84,8 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           embeds: [
             {
-              title: "🎁 Uus tellimus coinide eest!",
-              color: 15844367,
+              title: product.autoDeliver ? "✅ Automaatne ost aktiveeritud!" : "🎁 Uus tellimus coinide eest!",
+              color: product.autoDeliver ? 5763719 : 15844367,
               fields: [
                 { name: "Mängija", value: `${dbUser.username} (<@${dbUser.discordId}>)`, inline: true },
                 { name: "Toode", value: product.title, inline: true },
@@ -77,7 +101,9 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: true,
       newCoins: updated.coins,
-      message: `Ostsid toote "${product.title}"! Ava nüüd ticket, et see kätte saada.`,
+      message: product.autoDeliver
+        ? `Ostsid "${product.title}"! See on nüüd serveris automaatselt aktiveeritud (/raadio).`
+        : `Ostsid toote "${product.title}"! Ava nüüd ticket, et see kätte saada.`,
     });
   } catch (err) {
     console.error("Spend error:", err);
