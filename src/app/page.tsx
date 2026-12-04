@@ -163,7 +163,7 @@ export default async function HomePage() {
                 </div>
                 <h3 className="text-xl font-bold uppercase">Majandus ja karjäär</h3>
                 <p className="text-sm leading-relaxed text-zinc-400">
-                  Unusta igav ja üksluine rahateenimine — meie linnas ootab sind läbimõeldud ja tasakaalus majandussüsteem, kus iga teenitud dollar omab päris väärtust. Alusta oma teekonda ausast tööst, proovi erinevaid ameteid ja kogu kapitali, et lubada endale paremat elu. Soeta unistuste sõidukeid, osta päris oma kinnisvara ning tee nutikaid tehinguid teiste kodanikega, et kasvatada oma varandust ja kindlustada oma tulevik linnas.
+                  Unusta igav ja üksluine rahateenimine  meie linnas ootab sind läbimõeldud ja tasakaalus majandussüsteem, kus iga teenitud dollar omab päris väärtust. Alusta oma teekonda ausast tööst, proovi erinevaid ameteid ja kogu kapitali, et lubada endale paremat elu. Soeta unistuste sõidukeid, osta päris oma kinnisvara ning tee nutikaid tehinguid teiste kodanikega, et kasvatada oma varandust ja kindlustada oma tulevik linnas.
                 </p>
               </div>
 
