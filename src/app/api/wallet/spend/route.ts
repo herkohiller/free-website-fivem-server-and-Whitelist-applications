@@ -52,8 +52,8 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Sinu kontol puudub ühendatud Discord ID!" }, { status: 400 });
       }
 
-      const fivemUrl = process.env.FIVEM_SERVER_URL?.trim(); // nt http://123.45.67.89:30120
-      const apiSecret = process.env.FIVEM_API_SECRET?.trim() || "SosaSalajaneVoti2026";
+      const fivemUrl = process.env.FIVEM_SERVER_URL?.trim();
+      const apiSecret = process.env.SOSA_AUDIO_SECRET?.trim() || "World001@";
 
       if (fivemUrl) {
         const fivemRes = await fetch(`${fivemUrl}/sosa_audio/giveaudio`, {
