@@ -77,6 +77,21 @@ const PERK_ITEMS: Array<PerkItem> = [
       "Püsiv ligipääs pärast aktiveerimist",
     ],
   },
+    {
+    id: "sosa-audio",
+    category: "Sõidukid",
+    title: "Sosa Audio",
+    description:
+      "Paigalda oma sõidukitesse tipptasemel helisüsteem (/raadio ja /muss) koos bassivõimenduse ja raadiuse reguleerimisega.",
+    coinCost: 100,
+    duration: "PÜSIV",
+    badge: "UUS",
+    features: [
+      "Kasutatav igas sõidukis (/raadio ja /muss)",
+      "Reguleeritav helitugevus, raadius ja bassivõimendus",
+      "Püsiv ligipääs pärast aktiveerimist",
+    ],
+  },
   {
     id: "ped-character",
     category: "Karakter",
