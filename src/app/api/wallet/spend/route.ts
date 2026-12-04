@@ -3,7 +3,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
 const COIN_ITEMS: Record<string, { title: string; cost: number; autoDeliver?: boolean }> = {
-  "teine-karakter": { title: "Teine karakter", cost: 100 },
+  "teine-karakter": { title: "Teine karakter", cost: 100, autoDeliver: true },
   "sosa-audio": { title: "Sosa Audio (/raadio)", cost: 100, autoDeliver: true },
   "ped-character": { title: "Ped Character", cost: 150 },
   "eritellimus": { title: "Imporditud Sõiduk (Eritellimus)", cost: 200 },
@@ -46,8 +46,8 @@ export async function POST(req: Request) {
       );
     }
 
-    // Automaatne kättetoimetamine FiveM serverisse (Sosa Audio)
-    if (itemId === "sosa-audio") {
+    // Automaatne kättetoimetamine FiveM serverisse
+    if (product.autoDeliver) {
       if (!dbUser.discordId) {
         return NextResponse.json({ error: "Sinu kontol puudub ühendatud Discord ID!" }, { status: 400 });
       }
@@ -56,17 +56,33 @@ export async function POST(req: Request) {
       const apiSecret = process.env.SOSA_AUDIO_SECRET?.trim() || "World001@";
 
       if (fivemUrl) {
-        const fivemRes = await fetch(`${fivemUrl}/sosa_audio/giveaudio`, {
+        let endpoint = "";
+        const payload: Record<string, string> = {
+          secret: apiSecret,
+          discordId: dbUser.discordId,
+        };
+
+        if (itemId === "sosa-audio") {
+          endpoint = "/sosa_audio/giveaudio";
+        } else if (itemId === "teine-karakter") {
+          endpoint = "/sosa_char/giveslot";
+        }
+
+        const fivemRes = await fetch(`${fivemUrl}${endpoint}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ secret: apiSecret, discordId: dbUser.discordId }),
+          body: JSON.stringify(payload),
         });
 
         if (!fivemRes.ok) {
-          return NextResponse.json(
-            { error: "FiveM serveriga ei saadud ühendust. Proovi hetke pärast uuesti." },
-            { status: 502 }
-          );
+          let errorMsg = "FiveM serveriga ei saadud ühendust. Proovi hetke pärast uuesti.";
+          try {
+            const errData = await fivemRes.json();
+            if (errData?.error) errorMsg = errData.error;
+          } catch {
+            // Kasutame vaikimisi veateadet, kui vastus pole JSON
+          }
+          return NextResponse.json({ error: errorMsg }, { status: 502 });
         }
       }
     }
@@ -98,12 +114,17 @@ export async function POST(req: Request) {
       });
     }
 
+    let successMessage = `Ostsid toote "${product.title}"! Ava nüüd ticket, et see kätte saada.`;
+    if (itemId === "sosa-audio") {
+      successMessage = `Ostsid "${product.title}"! See on nüüd serveris automaatselt aktiveeritud (/raadio).`;
+    } else if (itemId === "teine-karakter") {
+      successMessage = `Ostsid "${product.title}"! Sul on nüüd karakterite valikus üks lisapesa avatud.`;
+    }
+
     return NextResponse.json({
       success: true,
       newCoins: updated.coins,
-      message: product.autoDeliver
-        ? `Ostsid "${product.title}"! See on nüüd serveris automaatselt aktiveeritud (/raadio).`
-        : `Ostsid toote "${product.title}"! Ava nüüd ticket, et see kätte saada.`,
+      message: successMessage,
     });
   } catch (err) {
     console.error("Spend error:", err);
