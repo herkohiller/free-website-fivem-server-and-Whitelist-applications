@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 
 const COIN_ITEMS: Record<string, { title: string; cost: number; autoDeliver?: boolean }> = {
   "teine-karakter": { title: "Teine karakter", cost: 100 },
-  "sosa-audio": { title: "Sosa Audio (/raadio)", cost: 100, autoDeliver: true },
+  "sosa-audio": { title: "Sosa Audio (/raadio)", cost: 0, autoDeliver: true },
   "ped-character": { title: "Ped Character", cost: 150 },
   "eritellimus": { title: "Imporditud Sõiduk (Eritellimus)", cost: 200 },
   "custom-mlo": { title: "Maja MLO", cost: 300 },
