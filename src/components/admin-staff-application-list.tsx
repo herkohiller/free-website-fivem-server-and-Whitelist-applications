@@ -95,7 +95,6 @@ export function AdminStaffApplicationList() {
   if (loading) {
     return <p className="text-zinc-500">Meeskonna avalduste laadimine...</p>;
   }
-
   return (
     <div className="space-y-6">
       <RejectionReasonModal
@@ -192,14 +191,28 @@ export function AdminStaffApplicationList() {
                       <span className="text-zinc-500">IP-aadress</span>
                       <p className="mt-0.5 font-mono text-zinc-200">{app.submitterIp ?? "Teadmata"}</p>
                     </div>
-                    {questions.map((q) => (
-                      <div key={q.id}>
-                        <span className="text-zinc-500 text-sm">{q.label}</span>
-                        <p className="mt-0.5 text-zinc-200 whitespace-pre-wrap">
-                          {answers[q.questionKey] ?? "—"}
-                        </p>
-                      </div>
-                    ))}
+                    {Object.keys(answers).length > 0 ? (
+                      Object.entries(answers).map(([key, value]) => {
+                        const matchedQuestion = questions.find((q) => q.questionKey === key);
+                        return (
+                          <div key={key}>
+                            <span className="text-sm text-zinc-500">
+                              {matchedQuestion ? matchedQuestion.label : key}
+                            </span>
+                            <p className="mt-1 whitespace-pre-wrap text-sm text-zinc-200">
+                              {value && String(value).trim() !== "" ? String(value) : "—"}
+                            </p>
+                          </div>
+                        );
+                      })
+                    ) : (
+                      questions.map((q) => (
+                        <div key={q.id}>
+                          <span className="text-sm text-zinc-500">{q.label}</span>
+                          <p className="mt-1 whitespace-pre-wrap text-sm text-zinc-200">—</p>
+                        </div>
+                      ))
+                    )}
                     {(app.reviewedByUser || app.reviewedAt) && app.status !== "pending" && (
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-zinc-800 pt-4 text-sm">
                         <span className="text-zinc-500">
