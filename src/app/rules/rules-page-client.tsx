@@ -126,7 +126,6 @@ export function RulesPageClient({ initialCategories }: { initialCategories: Rule
 
   function selectCategory(id: string, collapseDetail = true) {
     setActiveCategoryId(id);
-    setExpandedCategoryIds((prev) => new Set(prev).add(id));
     if (collapseDetail) setSelectedSectionId(null);
     if (typeof window !== "undefined") {
       window.history.replaceState(null, "", `#${id}`);
@@ -172,7 +171,6 @@ export function RulesPageClient({ initialCategories }: { initialCategories: Rule
                 Ametlik reeglite nimekiri. Otsi teema järgi — RDM, metagaming, Discord ja muu.
               </p>
             </div>
-
             <div className="relative w-full shrink-0 lg:max-w-xs">
               <span className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2">
                 <SearchIcon />
@@ -321,20 +319,20 @@ export function RulesPageClient({ initialCategories }: { initialCategories: Rule
                 </div>
                 {filteredSections.length === 0 ? (
                   <p className="rounded-3xl border border-white/10 bg-zinc-900/55 py-10 text-center text-sm text-zinc-400 backdrop-blur-xl">
-                    Selles kategoorias ei leitud otsingule vastavaid reegleid.
+                    Selles kategoorias pole otsingule vastavaid reegleid.
                   </p>
                 ) : (
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                     {filteredSections.map((section) => (
                       <button
                         key={section.id}
                         type="button"
                         onClick={() => openSection(section, activeCategory.id)}
-                        className="group flex min-h-[5.75rem] items-center gap-4 rounded-3xl border border-white/10 bg-zinc-900/55 p-5 text-left shadow-lg backdrop-blur-xl transition hover:border-rose-500/45 hover:bg-zinc-900/80"
+                        className="group flex items-start gap-3.5 rounded-3xl border border-white/10 bg-zinc-900/55 p-5 text-left shadow-lg backdrop-blur-xl transition hover:border-rose-500/40 hover:bg-zinc-900/80"
                       >
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-zinc-950/70 text-zinc-400 transition group-hover:border-rose-500/45 group-hover:bg-rose-500/10 group-hover:text-rose-400">
+                      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-zinc-950/90 text-zinc-400 transition group-hover:border-rose-500/40 group-hover:text-rose-400">
                           <svg
-                            className="h-5 w-5"
+                            className="h-4 w-4"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
