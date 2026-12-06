@@ -167,15 +167,17 @@ export default async function HomePage() {
                 </p>
               </div>
 
-              <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-xl font-black text-rose-500">
-
+            
+                <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-2xl font-black text-rose-500">
+                  ☠
                 </div>
                 <h3 className="text-xl font-bold uppercase">Gängid ja allilm</h3>
                 <p className="text-sm leading-relaxed text-zinc-400">
                   Tänavaelu ei ole siin lihtsalt tühjad lubadused, vaid täielikult toimiv ja läbimõeldud crew-süsteem, kus sinu tegudel on päris tagajärjed. Pane kokku oma usaldusväärne seltskond, võitle väärtuslike territooriumite nimel ja haara kontroll linna varjatud musta turu üle. Planeeri koos tiimiga kõrge riskiga rööve, tegele salakaubandusega ning tõesta kogu linnale, kes tegelikult tänavaid valitseb.
                 </p>
               </div>
+
 
               <div className="space-y-4 rounded-2xl border border-rose-500/25 bg-zinc-900/60 p-8 backdrop-blur-md transition hover:border-rose-500">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-xl font-black text-rose-500">
