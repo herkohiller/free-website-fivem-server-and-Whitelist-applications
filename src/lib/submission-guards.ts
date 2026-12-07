@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 
-export const APPLICATION_COOLDOWN_MS = 10 * 60 * 1000;
+// Ooteaeg on nüüd 0 (kohe saab uuesti esitada). 
+// Kui tahad näiteks 1-minutilist ooteaega spämmi vastu, muuda see: 1 * 60 * 1000
+export const APPLICATION_COOLDOWN_MS = 0;
 
 type SubmissionKind = "whitelist" | "staff" | "job";
 
@@ -27,39 +29,41 @@ function submissionWhere(input: GuardInput, since: Date) {
 }
 
 export async function ensureSubmissionAllowed(input: GuardInput): Promise<GuardResult> {
-  const now = Date.now();
-  const since = new Date(now - APPLICATION_COOLDOWN_MS);
+  if (APPLICATION_COOLDOWN_MS > 0) {
+    const now = Date.now();
+    const since = new Date(now - APPLICATION_COOLDOWN_MS);
 
-  const [recentWhitelist, recentStaff, recentJob] = await Promise.all([
-    prisma.application.findFirst({
-      where: submissionWhere(input, since),
-      orderBy: { createdAt: "desc" },
-      select: { createdAt: true },
-    }),
-    prisma.staffApplication.findFirst({
-      where: submissionWhere(input, since),
-      orderBy: { createdAt: "desc" },
-      select: { createdAt: true },
-    }),
-    prisma.jobApplication.findFirst({
-      where: submissionWhere(input, since),
-      orderBy: { createdAt: "desc" },
-      select: { createdAt: true },
-    }),
-  ]);
+    const [recentWhitelist, recentStaff, recentJob] = await Promise.all([
+      prisma.application.findFirst({
+        where: submissionWhere(input, since),
+        orderBy: { createdAt: "desc" },
+        select: { createdAt: true },
+      }),
+      prisma.staffApplication.findFirst({
+        where: submissionWhere(input, since),
+        orderBy: { createdAt: "desc" },
+        select: { createdAt: true },
+      }),
+      prisma.jobApplication.findFirst({
+        where: submissionWhere(input, since),
+        orderBy: { createdAt: "desc" },
+        select: { createdAt: true },
+      }),
+    ]);
 
-  const latestRecent = [recentWhitelist, recentStaff, recentJob]
-    .filter((entry): entry is { createdAt: Date } => Boolean(entry))
-    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
+    const latestRecent = [recentWhitelist, recentStaff, recentJob]
+      .filter((entry): entry is { createdAt: Date } => Boolean(entry))
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
 
-  if (latestRecent) {
-    const retryAfterMs = APPLICATION_COOLDOWN_MS - (now - latestRecent.createdAt.getTime());
-    return {
-      ok: false,
-      status: 429,
-      error: `Please wait ${Math.max(1, Math.ceil(retryAfterMs / 60000))} more minute(s) before submitting another application.`,
-      retryAfterSeconds: Math.max(1, Math.ceil(retryAfterMs / 1000)),
-    };
+    if (latestRecent) {
+      const retryAfterMs = APPLICATION_COOLDOWN_MS - (now - latestRecent.createdAt.getTime());
+      return {
+        ok: false,
+        status: 429,
+        error: `Palun oota veel ${Math.max(1, Math.ceil(retryAfterMs / 60000))} minut(it), enne kui esitad uue avalduse.`,
+        retryAfterSeconds: Math.max(1, Math.ceil(retryAfterMs / 1000)),
+      };
+    }
   }
 
   if (input.kind === "whitelist") {
@@ -75,7 +79,7 @@ export async function ensureSubmissionAllowed(input: GuardInput): Promise<GuardR
       return {
         ok: false,
         status: 409,
-        error: "You already have a whitelist application pending review.",
+        error: "Sul on juba üks whitelist avaldus ülevaatamisel.",
       };
     }
   }
@@ -93,7 +97,7 @@ export async function ensureSubmissionAllowed(input: GuardInput): Promise<GuardR
       return {
         ok: false,
         status: 409,
-        error: "You already have a staff application pending review.",
+        error: "Sul on juba üks meeskonna avaldus ülevaatamisel.",
       };
     }
   }
