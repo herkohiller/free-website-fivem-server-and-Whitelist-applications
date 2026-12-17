@@ -17,27 +17,66 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Puudub discordId" }, { status: 400 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { discordId },
-      include: {
-        characters: {
-          where: { synced: false },
-        },
+    const applications = await prisma.application.findMany({
+      where: {
+        status: "approved",
+        OR: [
+          { submitterDiscordId: discordId },
+          { user: { discordId } },
+        ],
       },
+      orderBy: { createdAt: "asc" },
     });
 
-    if (!user || user.characters.length === 0) {
-      return NextResponse.json({ characters: [] });
+    const charactersToSync = [];
+
+    for (const app of applications) {
+      let parsed: Record<string, unknown> = {};
+      try {
+        if (app.answers) parsed = JSON.parse(app.answers);
+      } catch {}
+
+      if (parsed.fivemSynced === true) continue;
+
+      const fullName = String(parsed.inGameName || app.inGameName || "").trim();
+      const nameParts = fullName.split(/\s+/);
+      const firstname = String(parsed.firstName || parsed.firstname || nameParts[0] || "Kodanik").trim();
+      const lastname = String(parsed.lastName || parsed.lastname || nameParts.slice(1).join(" ") || "Tundmatu").trim();
+
+      const rawDob = String(parsed.dateOfBirth || parsed.dob || parsed.birthdate || parsed.birthDate || "").trim();
+      let birthdate = "1995-01-01";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(rawDob)) {
+        birthdate = rawDob;
+      } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(rawDob)) {
+        const [mm, dd, yyyy] = rawDob.split("/");
+        birthdate = `${yyyy}-${mm}-${dd}`;
+      } else if (app.age && app.age > 0) {
+        const year = new Date().getFullYear() - app.age;
+        birthdate = `${year}-01-01`;
+      }
+
+      const rawGender = String(parsed.gender || parsed.sex || "").toLowerCase();
+      const gender = rawGender.includes("naine") || rawGender.includes("female") || rawGender === "1" ? 1 : 0;
+
+      charactersToSync.push({
+        firstname,
+        lastname,
+        birthdate,
+        gender,
+        nationality: "Eesti",
+        backstory: app.characterStory || "",
+      });
+
+      parsed.fivemSynced = true;
+      await prisma.application.update({
+        where: { id: app.id },
+        data: { answers: JSON.stringify(parsed) },
+      });
     }
 
-    await prisma.character.updateMany({
-      where: { id: { in: user.characters.map((c) => c.id) } },
-      data: { synced: true },
-    });
-
-    return NextResponse.json({ characters: user.characters });
+    return NextResponse.json({ characters: charactersToSync });
   } catch (error) {
-    console.error("FiveM karakterite sünkroniseerimise viga:", error);
+    console.error("FiveM avalduse karakteri sünkroniseerimise viga:", error);
     return NextResponse.json({ error: "Serveri viga" }, { status: 500 });
   }
 }
