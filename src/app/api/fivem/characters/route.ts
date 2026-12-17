@@ -80,3 +80,4 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Serveri viga" }, { status: 500 });
   }
 }
+
