@@ -339,3 +339,21 @@ model TicketLog {
   ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
 }
+model User {
+  // ... sinu olemasolevad väljad ...
+  characters                Character[]
+}
+
+model Character {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstname   String
+  lastname    String
+  birthdate   String   // formaat: "YYYY-MM-DD", nt "1998-05-14"
+  gender      Int      @default(0) // 0 = mees, 1 = naine
+  nationality String   @default("Eesti")
+  backstory   String?
+  synced      Boolean  @default(false) // Kas on juba FiveM-i tõmmatud
+  createdAt   DateTime @default(now())
+}
